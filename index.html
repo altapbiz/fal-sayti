@@ -4,463 +4,691 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07101d">
-<title>ALTAP.BIZ — Yeni il mağazası</title>
+<meta name="theme-color" content="#080d19">
+<title>ALTAP.BIZ — Premium Store</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
 <style>
-:root{--bg:#050b16;--panel:#0c1728;--panel2:#101f34;--line:#233b55;--gold:#f5c96b;--green:#35e0a1;--red:#ff667b;--text:#f5f7fc;--muted:#9aabc0}
+:root{
+ --bg:#070b16;
+ --panel:#101a2b;
+ --panel2:#142238;
+ --line:#293c56;
+ --gold:#eac778;
+ --gold2:#bd9147;
+ --green:#39d6a0;
+ --red:#ff647b;
+ --text:#f4f6fc;
+ --muted:#96a7bd;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#17334b 0,#07111f 45%,#030711 100%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh;padding-bottom:35px}
+body{
+ margin:0;color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% -10%,#263b55 0,transparent 48%),
+ linear-gradient(145deg,#090e1b,#050813 75%);
+ min-height:100vh;
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.lights{height:13px;position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-around;pointer-events:none}
-.lights i{width:9px;height:13px;border-radius:50%;background:#ff596c;box-shadow:0 0 13px currentColor;animation:blink 1s infinite alternate}
-.lights i:nth-child(3n){background:#52e6a3;animation-delay:.4s}
-.lights i:nth-child(2n){background:#f7d36e;animation-delay:.7s}
-@keyframes blink{to{opacity:.35;filter:brightness(.7)}}
-.wrap{max-width:1100px;margin:auto;padding:24px 16px}
-.brand{text-align:center;margin:18px 0 24px}
-.brand .tree{font-size:42px;filter:drop-shadow(0 0 15px #f2c96c)}
-.brand h1{margin:5px 0;font-size:29px;letter-spacing:2px}
-.brand h1 span{color:var(--gold)}
-.brand p{color:var(--muted);font-size:12px}
-.panel{background:linear-gradient(145deg,#10243aee,#091526f5);border:1px solid #36516a;border-radius:22px;padding:22px;box-shadow:0 18px 65px #0008}
-.auth{max-width:430px;margin:30px auto}
-h2{margin:0 0 17px;font-size:21px}
-h3{font-size:16px;margin:0 0 12px}
-.field{margin:12px 0}
-label{display:block;font-size:12px;color:#b6c6d8;margin-bottom:7px}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #314b65;background:#071323;color:white;outline:none}
-input:focus,select:focus{border-color:var(--gold)}
-.btn{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(120deg,#f7d47d,#d99d3e);color:#201508;font-weight:800}
-.btn.full{width:100%;margin-top:8px}
-.btn.secondary{background:#1a344c;color:white;border:1px solid #35516c}
-.btn.danger{background:#6b2335;color:white}
-.btn.green{background:linear-gradient(120deg,#4be7ad,#19ae80);color:#032319}
-.linkbtn{background:none;border:0;color:var(--gold);padding:12px}
-.muted{color:var(--muted);font-size:12px;line-height:1.6}
 .hidden{display:none!important}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.top .brandmini{font-weight:900;font-size:20px}
-.top .brandmini span{color:var(--gold)}
-.balance{background:linear-gradient(120deg,#173c48,#142b40);border:1px solid #39736b;border-radius:18px;padding:18px;margin-bottom:18px}
-.balance small{color:#b9d9d2}
-.balance strong{display:block;font-size:30px;color:var(--green);margin:8px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.tab{background:#102239;color:#c7d4e4;border:1px solid #29445f;border-radius:11px;padding:11px 13px}
-.tab.active{background:#f0c66c;color:#201607;border-color:#f0c66c;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
-.card{background:linear-gradient(145deg,#12243a,#0a1728);border:1px solid #29445e;border-radius:16px;padding:16px;margin-bottom:12px}
-.card .price{font-size:20px;color:var(--green);font-weight:900}
-.card .number{font-weight:800;font-size:17px;margin:8px 0}
-.tag{display:inline-block;padding:5px 8px;background:#173c39;color:#8cf0c8;border-radius:20px;font-size:10px;margin:3px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-hr{border:0;border-top:1px solid #294056;margin:16px 0}
-.status{font-size:11px;border-radius:20px;padding:5px 9px;background:#26374b;color:#d8e6f5}
-.status.approved{background:#124d3b;color:#8cf0c8}
-.status.rejected{background:#5a2433;color:#ffb3bf}
-.status.pending{background:#59441d;color:#ffe2a0}
-.cardinfo{background:linear-gradient(130deg,#172d45,#0b1728);border:1px solid #b18a43;border-radius:17px;padding:18px;margin:12px 0}
-.cardnum{font-size:22px;letter-spacing:1px;font-weight:900;margin:12px 0;color:#ffdf9a;overflow-wrap:anywhere}
-.adminbox{border:1px solid #80683b}
+.wrap{max-width:1180px;margin:auto;padding:22px 16px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.flake{
+ position:absolute;top:-15px;width:4px;height:4px;
+ background:#fff;border-radius:50%;opacity:.7;
+ box-shadow:0 0 9px #fff;
+ animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+.lights{
+ position:fixed;top:0;left:0;right:0;height:3px;
+ z-index:40;background:linear-gradient(90deg,#eac778,#60dcb1,#8caaff,#eac778);
+ box-shadow:0 0 15px #eac778;
+}
+.brand{text-align:center;margin:20px 0 30px}
+.logo{
+ width:62px;height:62px;border-radius:20px;
+ border:1px solid #9c804d;
+ background:linear-gradient(145deg,#273b50,#101b2b);
+ display:grid;place-items:center;margin:auto;
+ color:var(--gold);box-shadow:0 0 35px #d3ad5730;
+}
+.brand h1{font-size:32px;letter-spacing:3px;margin:12px 0 5px}
+.brand h1 span,.mini span{color:var(--gold)}
+.brand p{font-size:12px;color:var(--muted);letter-spacing:1px}
+.panel{
+ background:linear-gradient(145deg,#142238ed,#0c1525f5);
+ border:1px solid var(--line);
+ border-radius:22px;padding:23px;
+ box-shadow:0 20px 65px #0006;
+}
+.auth{max-width:440px;margin:35px auto}
+h2{font-size:21px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 12px}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}
 .small{font-size:11px;color:var(--muted)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14283d;border:1px solid #42617c;border-radius:12px;padding:13px 17px;z-index:1000;display:none;max-width:90%;text-align:center}
-footer{text-align:center;color:#8295aa;font-size:11px;padding:25px}
-@media(max-width:550px){.wrap{padding:17px 12px}.panel{padding:17px}.brand h1{font-size:25px}.cardnum{font-size:19px}}
+.field{margin:14px 0}
+label{display:block;font-size:12px;color:#c0cddd;margin-bottom:7px}
+input,select{
+ width:100%;padding:14px;
+ border:1px solid #344963;border-radius:12px;
+ background:#091323;color:white;outline:none;
+}
+input:focus,select:focus{border-color:var(--gold)}
+.btn{
+ border:1px solid transparent;border-radius:12px;
+ padding:12px 16px;font-weight:800;
+ background:linear-gradient(120deg,#f0d38e,#c69b51);
+ color:#201707;transition:.2s;
+}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.full{width:100%;margin-top:8px}
+.secondary{background:#1a2b42;color:#e6edf8;border-color:#344a65}
+.green{background:linear-gradient(120deg,#4be2ae,#16a87c);color:#05251b}
+.danger{background:#682839;color:white}
+.linkbtn{border:0;background:none;color:var(--gold);padding:13px}
+.top{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin-bottom:20px;
+}
+.mini{font-size:21px;font-weight:900;letter-spacing:1px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.balance{
+ background:linear-gradient(120deg,#153c43,#14263e);
+ border:1px solid #347466;border-radius:20px;
+ padding:22px;margin-bottom:20px;
+}
+.balance small{color:#b8dcd4;letter-spacing:1px}
+.balance strong{display:block;color:var(--green);font-size:34px;margin:10px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.tab{
+ display:flex;align-items:center;gap:8px;
+ background:#112139;color:#bfcde0;
+ border:1px solid #2b415c;border-radius:12px;
+ padding:12px 15px;
+}
+.tab.active{background:var(--gold);color:#241a0b;border-color:var(--gold);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:15px}
+.card{
+ background:linear-gradient(145deg,#172940,#0c1728);
+ border:1px solid #2b435e;border-radius:17px;
+ padding:17px;margin-bottom:12px;
+}
+.card:hover{border-color:#8e794f}
+.price{font-size:21px;color:var(--green);font-weight:900}
+.number{font-size:18px;font-weight:800;margin:12px 0}
+.tag{
+ display:inline-block;padding:5px 9px;margin:3px;
+ border:1px solid #34536a;border-radius:20px;
+ background:#152f3d;color:#9ae5cd;font-size:10px;
+}
+.status{font-size:11px;padding:6px 10px;border-radius:20px;background:#29394d;color:#dce8f6}
+.status.approved,.status.completed{background:#124b3a;color:#a0f3d0}
+.status.rejected{background:#5c2736;color:#ffc0ca}
+.status.pending{background:#57451f;color:#ffe2a1}
+.cardinfo{
+ border:1px solid #987b47;border-radius:18px;
+ padding:20px;background:linear-gradient(130deg,#24354a,#111b2c);
+ margin:15px 0;
+}
+.cardnum{font-size:24px;letter-spacing:2px;font-weight:900;color:#f4d99d;margin:14px 0;overflow-wrap:anywhere}
+.adminbox{border-color:#8a7044}
+.toast{
+ position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+ background:#172b40;border:1px solid #59728c;
+ padding:14px 20px;border-radius:13px;
+ z-index:1000;display:none;max-width:90%;
+ box-shadow:0 10px 35px #0009;
+}
+hr{border:0;border-top:1px solid #2b4058;margin:18px 0}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#73859c;font-size:11px;padding:30px}
+@media(max-width:600px){
+ .wrap{padding:15px 11px}
+ .panel{padding:16px;border-radius:17px}
+ .brand h1{font-size:27px}
+ .tab{flex:1;justify-content:center;font-size:11px;padding:11px 8px}
+ .balance strong{font-size:29px}
+ .cardnum{font-size:19px}
+}
 </style>
 </head>
+
 <body>
-<div class="lights" id="lights"></div>
+<div class="lights"></div>
 <div class="snow" id="snow"></div>
 
 <div class="wrap">
-  <div class="brand">
-    <div class="tree">🎄</div>
-    <h1><span>ALTAP</span>.BIZ</h1>
-    <p>Yeni il mövsümünə özəl alış-veriş təcrübəsi</p>
+<header class="brand">
+ <div class="logo"><i data-lucide="snowflake" width="32"></i></div>
+ <h1><span>ALTAP</span>.BIZ</h1>
+ <p>PREMIUM DIGITAL SERVICES</p>
+</header>
+
+<section id="authView" class="panel auth">
+ <div style="text-align:center;margin-bottom:22px">
+  <i data-lucide="shield-check" width="34" color="#eac778"></i>
+  <h2 id="authTitle" style="margin-top:12px">Hesabına daxil ol</h2>
+  <p class="muted">ALTAP.BIZ premium xidmətlərinə xoş gəlmisən.</p>
+ </div>
+
+ <div id="registerName" class="field hidden">
+  <label>Ad və soyad</label>
+  <input id="fullName" placeholder="Adınız və soyadınız">
+ </div>
+ <div class="field">
+  <label>E-poçt ünvanı</label>
+  <input id="email" type="email" autocomplete="email" placeholder="example@mail.com">
+ </div>
+ <div class="field">
+  <label>Şifrə</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Şifrəniz">
+ </div>
+ <button class="btn full" id="authButton" onclick="authenticate()">DAXİL OL</button>
+ <button class="linkbtn" id="switchAuth" onclick="switchMode()">Hesabın yoxdur? Qeydiyyatdan keç</button>
+ <p class="small" style="text-align:center">Hesabın Supabase Auth ilə qorunur.</p>
+</section>
+
+<main id="appView" class="hidden">
+ <div class="top">
+  <div class="mini"><span>ALTAP</span>.BIZ</div>
+  <div class="row">
+   <span class="small" id="userEmail"></span>
+   <button class="btn secondary" onclick="logout()"><i data-lucide="log-out" width="14"></i> Çıxış</button>
+  </div>
+ </div>
+
+ <div class="balance">
+  <small>HESAB BALANSIN</small>
+  <strong id="balanceValue">0.00 AZN</strong>
+  <span class="small">Təsdiqlənmiş ödənişlər balansına əlavə olunur.</span>
+ </div>
+
+ <nav class="tabs">
+  <button class="tab active" onclick="showTab('catalog',this)"><i data-lucide="store" width="16"></i>Nömrələr</button>
+  <button class="tab" onclick="showTab('wallet',this)"><i data-lucide="wallet" width="16"></i>Balans</button>
+  <button class="tab" onclick="showTab('orders',this)"><i data-lucide="shopping-bag" width="16"></i>Sifarişlər</button>
+  <button class="tab hidden" id="adminTab" onclick="showTab('admin',this)"><i data-lucide="settings" width="16"></i>Admin</button>
+ </nav>
+
+ <section id="catalogSection" class="panel">
+  <div class="row">
+   <h2><i data-lucide="globe" width="19"></i> Xarici nömrələr</h2>
+   <button class="btn secondary" onclick="loadNumbers()">Yenilə</button>
+  </div>
+  <input id="numberSearch" placeholder="Ölkə, nömrə və xidmət axtar..." oninput="filterNumbers()">
+  <div id="numbersList" class="grid"></div>
+ </section>
+
+ <section id="walletSection" class="panel hidden">
+  <h2><i data-lucide="credit-card" width="20"></i> Balansı artır</h2>
+  <p class="muted">Kart hesabına köçürmə et və ödəniş qəbzini göndər. Admin təsdiqindən sonra balansın artırılacaq.</p>
+
+  <div class="cardinfo">
+   <div class="small">LEO BANK • KART MƏLUMATLARI</div>
+   <div class="cardnum" id="cardNumber">4098 5844 7379 0168</div>
+   <div class="row">
+    <div><div class="small">Kart sahibi</div><b>M.A.</b></div>
+    <button class="btn" onclick="copyCard()">KOPYALA</button>
+   </div>
   </div>
 
-  <section id="authView" class="panel auth">
-    <h2 id="authTitle">Hesabına daxil ol</h2>
-    <p class="muted">ALTAP.BIZ hesabına daxil ol və xidmətlərdən istifadə et.</p>
-    <div id="registerName" class="field hidden">
-      <label>Ad və soyad</label>
-      <input id="fullName" placeholder="Adınız">
-    </div>
-    <div class="field">
-      <label>E-poçt ünvanı</label>
-      <input id="email" type="email" autocomplete="email" placeholder="example@mail.com">
-    </div>
-    <div class="field">
-      <label>Şifrə</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="Şifrəniz">
-    </div>
-    <button class="btn full" id="authButton" onclick="authenticate()">DAXİL OL</button>
-    <button class="linkbtn" id="switchAuth" onclick="switchMode()">Hesabın yoxdur? Qeydiyyatdan keç</button>
-    <p class="small">Şifrən Supabase Auth tərəfindən qorunur. Sayt yenilənsə də hesabın qalır.</p>
-  </section>
+  <div class="field">
+   <label>Köçürüləcək məbləğ (AZN)</label>
+   <input id="payAmount" type="number" min="1" max="10000" step="0.01" placeholder="10.00">
+  </div>
+  <div class="field">
+   <label>Ödəniş qəbzi (maksimum 5 MB)</label>
+   <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+  </div>
+  <button class="btn green full" onclick="submitPayment()">QƏBZİ GÖNDƏR</button>
+  <hr>
+  <h3>Ödəniş tarixçəm</h3>
+  <div id="myPayments"></div>
+ </section>
 
-  <main id="appView" class="hidden">
-    <div class="top">
-      <div class="brandmini"><span>ALTAP</span>.BIZ <span style="color:#f5c96b">❄</span></div>
-      <div class="row">
-        <span class="small" id="userEmail"></span>
-        <button class="btn secondary" onclick="logout()">Çıxış</button>
-      </div>
-    </div>
+ <section id="ordersSection" class="panel hidden">
+  <h2><i data-lucide="package" width="20"></i> Sifarişlərim</h2>
+  <div id="myOrders"></div>
+ </section>
 
-    <div class="balance">
-      <small>HESAB BALANSIN</small>
-      <strong id="balanceValue">0.00 AZN</strong>
-      <span class="small">Balansın yalnız təsdiqlənmiş ödənişlə artırılır.</span>
-    </div>
+ <section id="adminSection" class="panel hidden">
+  <h2><i data-lucide="shield-check" width="20"></i> Admin idarəetməsi</h2>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="catalog" onclick="showTab('catalog',this)">Nömrələr</button>
-      <button class="tab" data-tab="wallet" onclick="showTab('wallet',this)">Balansı artır</button>
-      <button class="tab" data-tab="orders" onclick="showTab('orders',this)">Sifarişlərim</button>
-      <button class="tab hidden" id="adminTab" data-tab="admin" onclick="showTab('admin',this)">Admin paneli</button>
-    </div>
+  <div class="card adminbox">
+   <h3>Yeni nömrə əlavə et</h3>
+   <div class="field"><label>Nömrə</label><input id="newNumber" placeholder="+1 555 000 0000"></div>
+   <div class="field"><label>Ölkə</label><input id="newCountry" placeholder="ABŞ"></div>
+   <div class="field"><label>Bayraq kodu / işarəsi (istəyə bağlı)</label><input id="newFlag" placeholder="US" maxlength="8"></div>
+   <div class="field"><label>Qiymət (AZN)</label><input id="newPrice" type="number" min="0.01" step="0.01"></div>
+   <div class="field"><label>Xidmətlər (vergüllə ayır)</label><input id="newServices" placeholder="WhatsApp, Telegram"></div>
+   <button class="btn green full" onclick="addNumber()">NÖMRƏ ƏLAVƏ ET</button>
+  </div>
 
-    <section id="catalogSection" class="panel">
-      <div class="row">
-        <h2>Xarici nömrələr</h2>
-        <button class="btn secondary" onclick="loadNumbers()">Yenilə</button>
-      </div>
-      <input id="numberSearch" placeholder="Ölkə, nömrə və ya xidmət axtar..." oninput="filterNumbers()">
-      <div id="numbersList" class="grid" style="margin-top:15px"></div>
-    </section>
-
-    <section id="walletSection" class="panel hidden">
-      <h2>Balansı artır</h2>
-      <p class="muted">Məbləği daxil et, göstərilən karta köçürmə et və ödəniş qəbzini yüklə. Admin yoxladıqdan sonra balansına əlavə olunacaq.</p>
-      <div class="cardinfo">
-        <div class="small">LEO BANK • KART MƏLUMATLARI</div>
-        <div class="cardnum" id="cardNumber">4098 5844 7379 0168</div>
-        <div class="row">
-          <div><div class="small">Kart sahibi</div><b>M.A.</b></div>
-          <button class="btn" onclick="copyCard()">KOPYALA</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Köçürəcəyin məbləğ (AZN)</label>
-        <input id="payAmount" type="number" min="1" max="10000" step="0.01" placeholder="Məsələn: 10">
-      </div>
-      <div class="field">
-        <label>Ödəniş qəbzi (JPG, PNG, WEBP və ya PDF; maksimum 5 MB)</label>
-        <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
-      </div>
-      <button class="btn green full" onclick="submitPayment()">QƏBZİ GÖNDƏR</button>
-      <p class="small">Köçürmə etdikdən sonra qəbzi yüklə. Saxta və ya məbləği uyğun olmayan qəbzlər rədd edilə bilər.</p>
-      <hr>
-      <h3>Ödəniş tarixçəm</h3>
-      <div id="myPayments"></div>
-    </section>
-
-    <section id="ordersSection" class="panel hidden">
-      <h2>Sifarişlərim</h2>
-      <div id="myOrders"></div>
-    </section>
-
-    <section id="adminSection" class="panel hidden">
-      <h2>Admin idarəetməsi</h2>
-      <div class="card adminbox">
-        <h3>Yeni nömrə əlavə et</h3>
-        <div class="field"><label>Nömrə</label><input id="newNumber" placeholder="+1 555 000 0000"></div>
-        <div class="field"><label>Ölkə</label><input id="newCountry" placeholder="ABŞ"></div>
-        <div class="field"><label>Bayraq (emoji)</label><input id="newFlag" placeholder="🇺🇸" maxlength="8"></div>
-        <div class="field"><label>Qiymət (AZN)</label><input id="newPrice" type="number" min="0.01" step="0.01"></div>
-        <div class="field"><label>Xidmətlər (vergüllə ayır)</label><input id="newServices" placeholder="WhatsApp, Telegram"></div>
-        <button class="btn green full" onclick="addNumber()">NÖMRƏ ƏLAVƏ ET</button>
-      </div>
-      <hr>
-      <h3>Gözləyən ödənişlər</h3>
-      <div id="adminPayments"></div>
-      <hr>
-      <h3>Bütün sifarişlər</h3>
-      <div id="adminOrders"></div>
-      <hr>
-      <h3>Nömrələrin idarə edilməsi</h3>
-      <div id="adminNumbers"></div>
-    </section>
-  </main>
-  <footer>ALTAP.BIZ • Yeni iliniz mübarək! <span style="color:#eac46d">✦</span></footer>
+  <hr>
+  <h3>Gözləyən ödənişlər</h3>
+  <div id="adminPayments"></div>
+  <hr>
+  <h3>Bütün sifarişlər</h3>
+  <div id="adminOrders"></div>
+  <hr>
+  <h3>Nömrələrin idarə edilməsi</h3>
+  <div id="adminNumbers"></div>
+ </section>
+</main>
+<footer>ALTAP.BIZ • PREMIUM DIGITAL SERVICES</footer>
 </div>
+
 <div id="toast" class="toast"></div>
 
 <script>
-const SUPABASE_URL = "https://fxidqmqoqlkijwdvvzyk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_o9BKKtPtpBUqUrx5cZYiqg_TXiWqYYg";
-const CARD_NUMBER = "4098584473790168";
-const BUCKET = "altap-receipts";
+const SUPABASE_URL="https://fxidqmqoqlkijwdvvzyk.supabase.co";
+const SUPABASE_KEY="sb_publishable_o9BKKtPtpBUqUrx5cZYiqg_TXiWqYYg";
+const CARD_NUMBER="4098584473790168";
+const BUCKET="altap-receipts";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser = null;
-let profile = null;
-let allNumbers = [];
-let registerMode = false;
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,profile=null,allNumbers=[],registerMode=false;
+let busy=false;
 
-const $ = id => document.getElementById(id);
-const money = n => Number(n || 0).toFixed(2) + " AZN";
-const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toFixed(2)+" AZN";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
+function icons(){
+ if(window.lucide)lucide.createIcons();
+}
 function toast(message){
-  const el=$("toast");el.textContent=message;el.style.display="block";
-  clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",3000);
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.style.display="none",3500);
+}
+function setBusy(id,value){
+ if($(id))$(id).disabled=value;
 }
 
 function makeSnow(){
-  for(let i=0;i<42;i++){
-    const f=document.createElement("span");f.className="flake";f.textContent="❄";
-    f.style.left=Math.random()*100+"%";
-    f.style.fontSize=(8+Math.random()*13)+"px";
-    f.style.animationDuration=(7+Math.random()*13)+"s";
-    f.style.animationDelay=(-Math.random()*15)+"s";
-    $("snow").appendChild(f);
-  }
-  for(let i=0;i<32;i++){
-    const l=document.createElement("i");l.style.animationDelay=(Math.random()*1.5)+"s";
-    $("lights").appendChild(l);
-  }
+ for(let i=0;i<38;i++){
+  const f=document.createElement("span");
+  f.className="flake";
+  f.style.left=Math.random()*100+"%";
+  f.style.width=f.style.height=(2+Math.random()*4)+"px";
+  f.style.animationDuration=(8+Math.random()*13)+"s";
+  f.style.animationDelay=(-Math.random()*18)+"s";
+  $("snow").appendChild(f);
+ }
 }
 
 function switchMode(){
-  registerMode=!registerMode;
-  $("authTitle").textContent=registerMode?"Yeni hesab yarat":"Hesabına daxil ol";
-  $("authButton").textContent=registerMode?"QEYDİYYATDAN KEÇ":"DAXİL OL";
-  $("switchAuth").textContent=registerMode?"Artıq hesabın var? Daxil ol":"Hesabın yoxdur? Qeydiyyatdan keç";
-  $("registerName").classList.toggle("hidden",!registerMode);
-  $("password").autocomplete=registerMode?"new-password":"current-password";
+ registerMode=!registerMode;
+ $("authTitle").textContent=registerMode?"Yeni hesab yarat":"Hesabına daxil ol";
+ $("authButton").textContent=registerMode?"QEYDİYYATDAN KEÇ":"DAXİL OL";
+ $("switchAuth").textContent=registerMode?"Artıq hesabın var? Daxil ol":"Hesabın yoxdur? Qeydiyyatdan keç";
+ $("registerName").classList.toggle("hidden",!registerMode);
+ $("password").autocomplete=registerMode?"new-password":"current-password";
 }
 
 async function authenticate(){
-  const email=$("email").value.trim();
-  const password=$("password").value;
-  if(!email || password.length<6){toast("E-poçt və ən azı 6 simvolluq şifrə daxil et.");return;}
-  $("authButton").disabled=true;
-  try{
-    if(registerMode){
-      const {data,error}=await db.auth.signUp({email,password});
-      if(error)throw error;
-      if(data.user){
-        toast("Qeydiyyat tamamlandı. İndi daxil ola bilərsən.");
-        registerMode=false;switchMode();
-      }
-    }else{
-      const {error}=await db.auth.signInWithPassword({email,password});
-      if(error)throw error;
-      await boot();
-    }
-  }catch(e){toast(e.message || "Əməliyyat alınmadı.");}
-  finally{$("authButton").disabled=false;}
+ if(busy)return;
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||password.length<6){
+  toast("E-poçt və ən azı 6 simvolluq şifrə daxil et.");
+  return;
+ }
+ busy=true;setBusy("authButton",true);
+ try{
+  if(registerMode){
+   const {data,error}=await db.auth.signUp({email,password});
+   if(error)throw error;
+   if(data.session){
+    await boot();
+   }else{
+    toast("Qeydiyyat yaradıldı. E-poçt təsdiqi tələb olunursa, poçtunu yoxla.");
+   }
+  }else{
+   const {error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;
+  }
+ }catch(e){toast(e.message||"Əməliyyat alınmadı.");}
+ finally{busy=false;setBusy("authButton",false);}
 }
 
 async function boot(){
-  const {data:{session}}=await db.auth.getSession();
-  currentUser=session?.user || null;
-  if(!currentUser){$("authView").classList.remove("hidden");$("appView").classList.add("hidden");return;}
-  $("authView").classList.add("hidden");$("appView").classList.remove("hidden");
-  $("userEmail").textContent=currentUser.email || "";
-  await ensureProfile();
-  await loadNumbers();
-  await loadOrders();
-  await loadPayments();
-  if(profile?.role==="admin"){
-    $("adminTab").classList.remove("hidden");
-    await loadAdmin();
-  }else{$("adminTab").classList.add("hidden");}
+ const {data:{session},error}=await db.auth.getSession();
+ if(error)throw error;
+ currentUser=session?.user||null;
+
+ if(!currentUser){
+  $("authView").classList.remove("hidden");
+  $("appView").classList.add("hidden");
+  return;
+ }
+
+ $("authView").classList.add("hidden");
+ $("appView").classList.remove("hidden");
+ $("userEmail").textContent=currentUser.email||"";
+
+ await ensureProfile();
+ await loadNumbers();
+ await loadOrders();
+ await loadPayments();
+
+ if(profile?.role==="admin"){
+  $("adminTab").classList.remove("hidden");
+  await loadAdmin();
+ }else{
+  $("adminTab").classList.add("hidden");
+  $("adminSection").classList.add("hidden");
+  if($("adminTab").classList.contains("active"))showTab("catalog",document.querySelector(".tab"));
+ }
+ icons();
 }
 
 async function ensureProfile(){
-  const {data,error}=await db.from("altap_profiles").select("*").eq("id",currentUser.id).single();
-  if(error)throw error;
-  profile=data;
-  $("balanceValue").textContent=money(profile.balance);
+ const {data,error}=await db.from("altap_profiles")
+  .select("*").eq("id",currentUser.id).single();
+ if(error)throw error;
+ profile=data;
+ $("balanceValue").textContent=money(profile.balance);
 }
 
 async function logout(){
-  await db.auth.signOut();
-  currentUser=null;profile=null;
-  $("appView").classList.add("hidden");$("authView").classList.remove("hidden");
-  toast("Hesabdan çıxış edildi.");
+ const {error}=await db.auth.signOut();
+ if(error){toast(error.message);return;}
+ currentUser=null;profile=null;
+ $("appView").classList.add("hidden");
+ $("authView").classList.remove("hidden");
+ toast("Hesabdan çıxış edildi.");
 }
 
 function showTab(name,button){
-  ["catalog","wallet","orders","admin"].forEach(t=>$(t+"Section").classList.toggle("hidden",t!==name));
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  if(button)button.classList.add("active");
-  if(name==="wallet")loadPayments();
-  if(name==="orders")loadOrders();
-  if(name==="admin" && profile?.role==="admin")loadAdmin();
+ if(name==="admin"&&profile?.role!=="admin"){
+  toast("Bu bölməyə giriş icazən yoxdur.");
+  return;
+ }
+ ["catalog","wallet","orders","admin"].forEach(t=>{
+  $(t+"Section").classList.toggle("hidden",t!==name);
+ });
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(name==="wallet")loadPayments();
+ if(name==="orders")loadOrders();
+ if(name==="admin")loadAdmin();
 }
 
 async function loadNumbers(){
-  const {data,error}=await db.from("altap_phone_numbers").select("*").eq("active",true).order("created_at",{ascending:false});
-  if(error){toast(error.message);return;}
-  allNumbers=data||[];
-  renderNumbers(allNumbers);
+ const {data,error}=await db.from("altap_phone_numbers")
+  .select("*").eq("active",true).order("created_at",{ascending:false});
+ if(error){toast(error.message);return;}
+ allNumbers=data||[];
+ renderNumbers(allNumbers);
 }
+
 function filterNumbers(){
-  const q=$("numberSearch").value.toLocaleLowerCase("az");
-  renderNumbers(allNumbers.filter(n=>
-    [n.number,n.country,(n.services||[]).join(" ")].join(" ").toLocaleLowerCase("az").includes(q)
-  ));
+ const q=$("numberSearch").value.toLocaleLowerCase("az");
+ renderNumbers(allNumbers.filter(n=>
+  [n.number,n.country,(n.services||[]).join(" ")]
+  .join(" ").toLocaleLowerCase("az").includes(q)
+ ));
 }
+
 function renderNumbers(list){
-  $("numbersList").innerHTML=list.length?list.map(n=>`
-    <article class="card">
-      <div class="row"><span>${esc(n.flag||"🌍")} ${esc(n.country)}</span><span class="status">Mövcuddur</span></div>
-      <div class="number">${esc(n.number)}</div>
-      <div>${(n.services||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
-      <hr><div class="row"><span class="price">${money(n.price)}</span>
-      <button class="btn green" onclick="buyNumber('${n.id}')">SİFARİŞ ET</button></div>
-    </article>`).join(""):'<p class="muted">Hazırda satışda nömrə yoxdur.</p>';
+ $("numbersList").innerHTML=list.length?list.map(n=>`
+  <article class="card">
+   <div class="row"><span>${esc(n.country)}</span><span class="status">Mövcuddur</span></div>
+   <div class="number">${esc(n.number)}</div>
+   <div>${(n.services||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
+   <hr>
+   <div class="row">
+    <span class="price">${money(n.price)}</span>
+    <button class="btn green" onclick="buyNumber('${esc(n.id)}')">SİFARİŞ ET</button>
+   </div>
+  </article>
+ `).join(""):'<div class="empty">Hazırda satışda nömrə yoxdur.</div>';
+ icons();
 }
 
 async function buyNumber(id){
-  if(!confirm("Bu nömrəni balansından istifadə edərək sifariş etmək istəyirsən?"))return;
-  const {error}=await db.rpc("altap_create_order",{p_number_id:id});
-  if(error){toast(error.message);return;}
-  toast("Sifariş yaradıldı!");
-  await ensureProfile();await loadNumbers();await loadOrders();
+ if(!confirm("Bu nömrəni balansından istifadə edərək sifariş etmək istəyirsən?"))return;
+ const {error}=await db.rpc("altap_create_order",{p_number_id:id});
+ if(error){toast(error.message);return;}
+ toast("Sifariş yaradıldı.");
+ await ensureProfile();
+ await loadNumbers();
+ await loadOrders();
 }
 
 async function loadOrders(){
-  const {data,error}=await db.from("altap_orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
-  if(error){$("myOrders").textContent=error.message;return;}
-  $("myOrders").innerHTML=data?.length?data.map(o=>`
-    <div class="card"><div class="row"><b>${esc(o.number)}</b><span class="status ${esc(o.status)}">${esc(o.status)}</span></div>
-    <p class="muted">${esc(o.country)} • ${money(o.price)}</p>
-    <span class="small">${new Date(o.created_at).toLocaleString("az-AZ")}</span></div>`).join(""):'<p class="muted">Hələ sifarişin yoxdur.</p>';
+ const {data,error}=await db.from("altap_orders").select("*")
+  .eq("user_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){$("myOrders").textContent=error.message;return;}
+ $("myOrders").innerHTML=data?.length?data.map(o=>`
+  <div class="card">
+   <div class="row"><b>${esc(o.number)}</b><span class="status ${esc(o.status)}">${esc(o.status)}</span></div>
+   <p class="muted">${esc(o.country)} • ${money(o.price)}</p>
+   <span class="small">${new Date(o.created_at).toLocaleString("az-AZ")}</span>
+  </div>
+ `).join(""):'<div class="empty">Hələ sifarişin yoxdur.</div>';
 }
 
 async function copyCard(){
-  try{await navigator.clipboard.writeText("4098 5844 7379 0168");toast("Kart nömrəsi kopyalandı.");}
-  catch(e){toast("Kopyalama mümkün olmadı. Nömrəni əl ilə seç.");}
+ try{
+  await navigator.clipboard.writeText(CARD_NUMBER);
+  toast("Kart nömrəsi kopyalandı.");
+ }catch(e){toast("Kart nömrəsini əl ilə kopyala: "+CARD_NUMBER);}
 }
 
 async function submitPayment(){
-  const amount=Number($("payAmount").value);
-  const file=$("receiptFile").files[0];
-  if(!Number.isFinite(amount)||amount<1||amount>10000){toast("Məbləğ 1–10000 AZN aralığında olmalıdır.");return;}
-  if(!file){toast("Ödəniş qəbzini seç.");return;}
-  const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
-  if(!allowed.includes(file.type)||file.size>5*1024*1024){toast("Fayl formatı düzgün deyil və ya 5 MB-dan böyükdür.");return;}
-  try{
-    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-    const path=currentUser.id+"/"+crypto.randomUUID()+"_"+safeName;
-    const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
-    if(uploadError)throw uploadError;
-    const {error}=await db.from("altap_payment_requests").insert({
-      user_id:currentUser.id,amount,receipt_path:path
-    });
-    if(error)throw error;
-    $("payAmount").value="";$("receiptFile").value="";
-    toast("Qəbz göndərildi. Admin yoxlamasını gözlə.");
-    await loadPayments();
-  }catch(e){toast(e.message||"Qəbz göndərilmədi.");}
+ const amount=Number($("payAmount").value);
+ const file=$("receiptFile").files[0];
+
+ if(!Number.isFinite(amount)||amount<1||amount>10000){
+  toast("Məbləğ 1–10000 AZN aralığında olmalıdır.");return;
+ }
+ if(!file){toast("Ödəniş qəbzini seç.");return;}
+ const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
+ if(!allowed.includes(file.type)||file.size>5*1024*1024){
+  toast("Fayl formatı düzgün deyil və ya 5 MB-dan böyükdür.");return;
+ }
+
+ try{
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=currentUser.id+"/"+crypto.randomUUID()+"_"+safeName;
+  const {error:uploadError}=await db.storage.from(BUCKET)
+   .upload(path,file,{upsert:false,contentType:file.type});
+  if(uploadError)throw uploadError;
+
+  const {error}=await db.from("altap_payment_requests").insert({
+   user_id:currentUser.id,amount,receipt_path:path
+  });
+
+  if(error){
+   await db.storage.from(BUCKET).remove([path]);
+   throw error;
+  }
+
+  $("payAmount").value="";
+  $("receiptFile").value="";
+  toast("Qəbz göndərildi. Admin yoxlamasını gözlə.");
+  await loadPayments();
+ }catch(e){toast(e.message||"Qəbz göndərilmədi.");}
 }
 
 function statusText(s){
-  return s==="approved"?"Təsdiqləndi":s==="rejected"?"Rədd edildi":"Yoxlanılır";
+ return s==="approved"?"Təsdiqləndi":
+        s==="rejected"?"Rədd edildi":"Yoxlanılır";
 }
 
 async function loadPayments(){
-  const {data,error}=await db.from("altap_payment_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
-  if(error){$("myPayments").textContent=error.message;return;}
-  $("myPayments").innerHTML=data?.length?data.map(p=>`
-    <div class="card"><div class="row"><b>${money(p.amount)}</b><span class="status ${esc(p.status)}">${statusText(p.status)}</span></div>
-    <div class="small">${new Date(p.created_at).toLocaleString("az-AZ")}</div>
-    ${p.admin_note?`<p class="muted">Admin qeydi: ${esc(p.admin_note)}</p>`:""}</div>`).join(""):'<p class="muted">Ödəniş sorğun yoxdur.</p>';
+ const {data,error}=await db.from("altap_payment_requests")
+  .select("*").eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+ if(error){$("myPayments").textContent=error.message;return;}
+
+ $("myPayments").innerHTML=data?.length?data.map(p=>`
+  <div class="card">
+   <div class="row"><b>${money(p.amount)}</b>
+    <span class="status ${esc(p.status)}">${statusText(p.status)}</span>
+   </div>
+   <div class="small">${new Date(p.created_at).toLocaleString("az-AZ")}</div>
+   ${p.admin_note?`<p class="muted">Admin qeydi: ${esc(p.admin_note)}</p>`:""}
+  </div>
+ `).join(""):'<div class="empty">Ödəniş sorğun yoxdur.</div>';
 }
 
 async function addNumber(){
-  if(profile?.role!=="admin")return;
-  const number=$("newNumber").value.trim(),country=$("newCountry").value.trim();
-  const flag=$("newFlag").value.trim()||"🌍",price=Number($("newPrice").value);
-  const services=$("newServices").value.split(",").map(s=>s.trim()).filter(Boolean);
-  if(!number||!country||!Number.isFinite(price)||price<=0){toast("Nömrə, ölkə və düzgün qiymət daxil et.");return;}
-  const {error}=await db.from("altap_phone_numbers").insert({number,country,flag,price,services});
-  if(error){toast(error.message);return;}
-  ["newNumber","newCountry","newFlag","newPrice","newServices"].forEach(id=>$(id).value="");
-  toast("Nömrə əlavə edildi.");await loadNumbers();await loadAdmin();
+ if(profile?.role!=="admin")return;
+ const number=$("newNumber").value.trim();
+ const country=$("newCountry").value.trim();
+ const flag=$("newFlag").value.trim()||"";
+ const price=Number($("newPrice").value);
+ const services=$("newServices").value.split(",").map(s=>s.trim()).filter(Boolean);
+
+ if(!number||!country||!Number.isFinite(price)||price<=0){
+  toast("Nömrə, ölkə və düzgün qiymət daxil et.");return;
+ }
+ const {error}=await db.from("altap_phone_numbers").insert({
+  number,country,flag,price,services
+ });
+ if(error){toast(error.message);return;}
+
+ ["newNumber","newCountry","newFlag","newPrice","newServices"].forEach(id=>$(id).value="");
+ toast("Nömrə əlavə edildi.");
+ await loadNumbers();
+ await loadAdmin();
 }
 
 async function loadAdmin(){
-  if(profile?.role!=="admin")return;
-  const {data:payments,error:pe}=await db.from("altap_payment_requests").select("*,altap_profiles(email)").eq("status","pending").order("created_at",{ascending:true});
-  if(pe){$("adminPayments").textContent=pe.message;}
-  else{
-    $("adminPayments").innerHTML=payments?.length?await Promise.all(payments.map(async p=>{
-      const {data:signed}=await db.storage.from(BUCKET).createSignedUrl(p.receipt_path,3600);
-      const receipt=signed?.signedUrl||"";
-      return `<div class="card adminbox">
-        <div class="row"><b>${money(p.amount)}</b><span class="status pending">Yoxlanılır</span></div>
-        <p class="small">Müştəri: ${esc(p.altap_profiles?.email||p.user_id)}</p>
-        <p class="small">${new Date(p.created_at).toLocaleString("az-AZ")}</p>
-        ${receipt?`<a href="${esc(receipt)}" target="_blank" rel="noopener" class="linkbtn">Qəbzi aç</a>`:"<p class='small'>Qəbz açıla bilmədi</p>"}
-        <input id="note_${p.id}" placeholder="Admin qeydi (istəyə bağlı)">
-        <div class="row" style="margin-top:10px">
-          <button class="btn green" onclick="approvePayment('${p.id}')">TƏSDİQLƏ</button>
-          <button class="btn danger" onclick="rejectPayment('${p.id}')">RƏDD ET</button>
-        </div></div>`;
-    })).join(""):'<p class="muted">Gözləyən ödəniş yoxdur.</p>';
-  }
+ if(profile?.role!=="admin")return;
 
-  const {data:orders}=await db.from("altap_orders").select("*").order("created_at",{ascending:false}).limit(100);
+ const {data:payments,error:pe}=await db.from("altap_payment_requests")
+  .select("*,altap_profiles(email)")
+  .eq("status","pending").order("created_at",{ascending:true});
+
+ if(pe){
+  $("adminPayments").textContent=pe.message;
+ }else{
+  $("adminPayments").innerHTML=payments?.length?
+   await Promise.all(payments.map(async p=>{
+    const {data:signed,error}=await db.storage.from(BUCKET)
+     .createSignedUrl(p.receipt_path,300);
+    const receipt=!error?signed?.signedUrl:"";
+    return `
+     <div class="card adminbox">
+      <div class="row"><b>${money(p.amount)}</b><span class="status pending">Yoxlanılır</span></div>
+      <p class="small">Müştəri: ${esc(p.altap_profiles?.email||p.user_id)}</p>
+      <p class="small">${new Date(p.created_at).toLocaleString("az-AZ")}</p>
+      ${receipt?`<a href="${esc(receipt)}" target="_blank" rel="noopener" class="linkbtn">Qəbzi aç</a>`:'<p class="small">Qəbz açıla bilmədi</p>'}
+      <input id="note_${esc(p.id)}" placeholder="Admin qeydi (istəyə bağlı)">
+      <div class="row" style="margin-top:10px">
+       <button class="btn green" onclick="approvePayment('${esc(p.id)}')">TƏSDİQLƏ</button>
+       <button class="btn danger" onclick="rejectPayment('${esc(p.id)}')">RƏDD ET</button>
+      </div>
+     </div>`;
+   })).then(items=>items.join(""))
+   :'<div class="empty">Gözləyən ödəniş yoxdur.</div>';
+ }
+
+ const {data:orders,error:oe}=await db.from("altap_orders")
+  .select("*").order("created_at",{ascending:false}).limit(100);
+ if(oe){$("adminOrders").textContent=oe.message;}
+ else{
   $("adminOrders").innerHTML=orders?.length?orders.map(o=>`
-    <div class="card"><div class="row"><b>${esc(o.number)}</b><span class="status ${esc(o.status)}">${esc(o.status)}</span></div>
+   <div class="card">
+    <div class="row"><b>${esc(o.number)}</b><span class="status ${esc(o.status)}">${esc(o.status)}</span></div>
     <p class="small">${esc(o.user_id)} • ${money(o.price)}</p>
-    <select id="order_${o.id}">
-      <option value="pending" ${o.status==="pending"?"selected":""}>Gözləyir</option>
-      <option value="approved" ${o.status==="approved"?"selected":""}>Təsdiqləndi</option>
-      <option value="rejected" ${o.status==="rejected"?"selected":""}>Rədd edildi</option>
-      <option value="completed" ${o.status==="completed"?"selected":""}>Tamamlandı</option>
+    <select id="order_${esc(o.id)}">
+     <option value="pending" ${o.status==="pending"?"selected":""}>Gözləyir</option>
+     <option value="approved" ${o.status==="approved"?"selected":""}>Təsdiqləndi</option>
+     <option value="rejected" ${o.status==="rejected"?"selected":""}>Rədd edildi</option>
+     <option value="completed" ${o.status==="completed"?"selected":""}>Tamamlandı</option>
     </select>
-    <button class="btn secondary" style="margin-top:8px" onclick="updateOrder('${o.id}')">Yadda saxla</button></div>`).join(""):'<p class="muted">Sifariş yoxdur.</p>';
+    <button class="btn secondary" style="margin-top:8px" onclick="updateOrder('${esc(o.id)}')">Yadda saxla</button>
+   </div>
+  `).join(""):'<div class="empty">Sifariş yoxdur.</div>';
+ }
 
-  const {data:numbers}=await db.from("altap_phone_numbers").select("*").order("created_at",{ascending:false});
+ const {data:numbers,error:ne}=await db.from("altap_phone_numbers")
+  .select("*").order("created_at",{ascending:false});
+ if(ne){$("adminNumbers").textContent=ne.message;}
+ else{
   $("adminNumbers").innerHTML=numbers?.length?numbers.map(n=>`
-    <div class="card"><div class="row"><b>${esc(n.flag||"🌍")} ${esc(n.number)}</b><b>${money(n.price)}</b></div>
+   <div class="card">
+    <div class="row"><b>${esc(n.number)}</b><b>${money(n.price)}</b></div>
     <p class="small">${esc(n.country)} • ${n.active?"Aktiv":"Satışda deyil"}</p>
-    <button class="btn danger" onclick="deleteNumber('${n.id}')">SİL</button></div>`).join(""):'<p class="muted">Nömrə yoxdur.</p>';
+    <button class="btn danger" onclick="deleteNumber('${esc(n.id)}')">SİL</button>
+   </div>
+  `).join(""):'<div class="empty">Nömrə yoxdur.</div>';
+ }
+ icons();
 }
 
 async function approvePayment(id){
-  const note=$("note_"+id)?.value||null;
-  const {error}=await db.rpc("altap_approve_payment",{p_request_id:id,p_note:note});
-  if(error){toast(error.message);return;}
-  toast("Ödəniş təsdiqləndi, balans artırıldı.");
-  await loadAdmin();await ensureProfile();await loadPayments();
+ if(profile?.role!=="admin")return;
+ const note=$("note_"+id)?.value||null;
+ const {error}=await db.rpc("altap_approve_payment",{
+  p_request_id:id,p_note:note
+ });
+ if(error){toast(error.message);return;}
+ toast("Ödəniş təsdiqləndi.");
+ await loadAdmin();
+ await ensureProfile();
+ await loadPayments();
 }
+
 async function rejectPayment(id){
-  const note=$("note_"+id)?.value||"Ödəniş təsdiqlənmədi";
-  const {error}=await db.rpc("altap_reject_payment",{p_request_id:id,p_note:note});
-  if(error){toast(error.message);return;}
-  toast("Ödəniş rədd edildi.");await loadAdmin();await loadPayments();
+ if(profile?.role!=="admin")return;
+ const note=$("note_"+id)?.value||"Ödəniş təsdiqlənmədi";
+ const {error}=await db.rpc("altap_reject_payment",{
+  p_request_id:id,p_note:note
+ });
+ if(error){toast(error.message);return;}
+ toast("Ödəniş rədd edildi.");
+ await loadAdmin();
+ await loadPayments();
 }
+
 async function updateOrder(id){
-  const status=$("order_"+id).value;
-  const {error}=await db.from("altap_orders").update({status}).eq("id",id);
-  if(error){toast(error.message);return;}
-  toast("Sifariş yeniləndi.");await loadAdmin();
+ if(profile?.role!=="admin")return;
+ const status=$("order_"+id).value;
+ const {error}=await db.from("altap_orders").update({status}).eq("id",id);
+ if(error){toast(error.message);return;}
+ toast("Sifariş yeniləndi.");
+ await loadAdmin();
 }
+
 async function deleteNumber(id){
-  if(!confirm("Bu nömrəni silmək istəyirsən?"))return;
-  const {error}=await db.from("altap_phone_numbers").delete().eq("id",id);
-  if(error){toast(error.message);return;}
-  toast("Nömrə silindi.");await loadNumbers();await loadAdmin();
+ if(profile?.role!=="admin")return;
+ if(!confirm("Bu nömrəni silmək istəyirsən?"))return;
+ const {error}=await db.from("altap_phone_numbers").delete().eq("id",id);
+ if(error){toast(error.message);return;}
+ toast("Nömrə silindi.");
+ await loadNumbers();
+ await loadAdmin();
 }
 
 db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_IN"&&session?.user)boot().catch(e=>toast(e.message));
-  if(event==="SIGNED_OUT"){currentUser=null;$("appView").classList.add("hidden");$("authView").classList.remove("hidden");}
+ if(event==="SIGNED_IN"&&session?.user){
+  setTimeout(()=>boot().catch(e=>toast(e.message)),0);
+ }
+ if(event==="SIGNED_OUT"){
+  currentUser=null;profile=null;
+  $("appView").classList.add("hidden");
+  $("authView").classList.remove("hidden");
+ }
 });
 
 makeSnow();
+icons();
 boot().catch(e=>toast(e.message||"Sayt yüklənmədi."));
 </script>
 </body>
