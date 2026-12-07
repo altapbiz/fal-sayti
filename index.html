@@ -4,50 +4,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALTAP.BIZ — Xarici Nömrə Satışı</title>
+<meta name="theme-color" content="#080b13">
+<title>ALTAP.BIZ — Yeni il xüsusi buraxılışı</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#080b13;--panel:#111827;--line:#253247;--cyan:#00e5ff;--pink:#ff3d9a;--muted:#94a3b8;--white:#f8fafc}
+:root{
+  --bg:#080b13;
+  --panel:rgba(15,23,42,.92);
+  --line:#26364b;
+  --cyan:#00e5ff;
+  --pink:#ff3d9a;
+  --gold:#ffd978;
+  --muted:#a5b4c8;
+  --white:#f8fafc;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#0b111d;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:var(--cyan)}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 15% 10%,rgba(0,229,255,.10),transparent 35%),
+    radial-gradient(ellipse at 85% 15%,rgba(255,61,154,.10),transparent 35%),
+    radial-gradient(ellipse at 50% 100%,rgba(20,70,120,.16),transparent 45%),
+    var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+/* QAR EFFEKTİ */
+#snow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:20;
+  overflow:hidden;
+}
+.snowflake{
+  position:absolute;
+  top:-20px;
+  color:white;
+  opacity:.8;
+  text-shadow:0 0 8px #fff,0 0 15px #9beeff;
+  animation:snowfall linear infinite;
+  user-select:none;
+}
+@keyframes snowfall{
+  0%{transform:translate3d(0,-10px,0) rotate(0deg)}
+  100%{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}
+}
+
+/* BAYRAM İŞIQLARI */
+.garland{
+  height:5px;
+  width:100%;
+  position:relative;
+  background:linear-gradient(90deg,#ff4d6d,#ffd166,#06d6a0,#00d9ff,#c77dff,#ff4d6d);
+  background-size:200% 100%;
+  animation:garlandMove 5s linear infinite;
+  box-shadow:0 0 12px rgba(0,229,255,.45);
+}
+@keyframes garlandMove{
+  from{background-position:0 0}
+  to{background-position:200% 0}
+}
+.garland:before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:14px;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.2),transparent 70%);
+}
+
+/* HEADER */
+header{
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(0,229,255,.18);
+  background:rgba(7,12,23,.88);
+  backdrop-filter:blur(16px);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--cyan);
+  text-shadow:0 0 15px rgba(0,229,255,.35);
+}
 .logo span{color:var(--pink)}
-button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer;background:var(--cyan);color:#061018}
+.logo:before{
+  content:"✦ ";
+  color:var(--gold);
+  font-size:15px;
+  vertical-align:top;
+}
+.header-label{
+  font-size:12px;
+  color:var(--gold);
+  margin-left:12px;
+  letter-spacing:1px;
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(120deg,#00e5ff,#75f3ff);
+  color:#061018;
+  transition:.2s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 button.secondary{background:#202d40;color:white}
 button.danger{background:#9f254d;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1100px;margin:25px auto;padding:0 15px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ƏSAS SAHƏ */
+main{
+  max-width:1100px;
+  margin:32px auto;
+  padding:0 15px;
+  position:relative;
+  z-index:1;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid rgba(83,113,150,.35);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 15px 45px rgba(0,0,0,.2);
+  backdrop-filter:blur(12px);
+}
 h1,h2,h3{margin-top:0}
 h1{font-size:27px}
 h2{font-size:20px}
 p{color:var(--muted);line-height:1.5}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;background:#080f1c;color:white;border:1px solid var(--line);border-radius:9px;font-size:15px}
+input,select,textarea{
+  width:100%;
+  padding:14px;
+  margin:7px 0 13px;
+  background:#080f1c;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  font-size:15px;
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(0,229,255,.09);
+}
 label{font-size:13px;color:#cbd5e1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.number{background:#0b1422;border:1px solid var(--line);padding:17px;border-radius:13px}
-.price{font-size:23px;color:var(--cyan);font-weight:bold;margin:12px 0}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.number{
+  background:rgba(8,20,34,.9);
+  border:1px solid var(--line);
+  padding:17px;
+  border-radius:13px;
+}
+.price{
+  font-size:23px;
+  color:var(--cyan);
+  font-weight:bold;
+  margin:12px 0;
+}
 .muted{color:var(--muted);font-size:13px}
 .hidden{display:none!important}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
 .tabs button{background:#1a2638;color:white}
-.tabs button.active{background:var(--cyan);color:#061018}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#26364b;font-size:12px}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.tabs button.active{
+  background:var(--cyan);
+  color:#061018;
+  box-shadow:0 0 15px rgba(0,229,255,.2);
+}
+.status{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#26364b;
+  font-size:12px;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
 hr{border:0;border-top:1px solid var(--line);margin:17px 0}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-#message{padding:12px;border-radius:9px;margin-bottom:15px;display:none}
+footer{
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  font-size:12px;
+  position:relative;
+  z-index:1;
+}
+#message{
+  padding:12px;
+  border-radius:9px;
+  margin-bottom:15px;
+  display:none;
+  position:relative;
+  z-index:2;
+}
 #message.ok{display:block;background:#123b30;color:#8fffd4}
 #message.err{display:block;background:#491d2b;color:#ffb2c6}
 .small{font-size:12px;color:var(--muted)}
-@media(max-width:600px){header{padding:14px}main{margin:16px auto}.panel{padding:15px}h1{font-size:23px}}
+
+/* GİRİŞ SƏHİFƏSİ */
+#authSection{
+  max-width:470px;
+  margin:45px auto 55px;
+  padding:30px;
+  text-align:center;
+  border:1px solid rgba(0,229,255,.28);
+  box-shadow:0 0 45px rgba(0,229,255,.07),0 25px 70px rgba(0,0,0,.4);
+  position:relative;
+  overflow:hidden;
+}
+#authSection:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--pink),var(--gold),var(--cyan));
+  background-size:200% 100%;
+  animation:garlandMove 5s linear infinite;
+}
+.auth-tree{
+  font-size:48px;
+  margin:2px 0 12px;
+  filter:drop-shadow(0 0 13px rgba(0,229,255,.3));
+  animation:treeGlow 3s ease-in-out infinite;
+}
+@keyframes treeGlow{
+  0%,100%{filter:drop-shadow(0 0 7px rgba(0,229,255,.2))}
+  50%{filter:drop-shadow(0 0 18px rgba(255,217,120,.55))}
+}
+.new-year-tag{
+  display:inline-block;
+  padding:7px 13px;
+  border:1px solid rgba(255,217,120,.35);
+  border-radius:30px;
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin-bottom:15px;
+  background:rgba(255,217,120,.06);
+}
+#authSection h1{
+  font-size:25px;
+  line-height:1.3;
+  margin-bottom:8px;
+}
+#authSection>p{font-size:14px}
+#authSection form{text-align:left;margin-top:22px}
+#authSection .tabs{
+  justify-content:center;
+  margin:22px 0;
+}
+#authSection .tabs button{
+  flex:1;
+  max-width:170px;
+}
+#authSection .small{margin-top:18px}
+.auth-decoration{
+  color:var(--gold);
+  letter-spacing:8px;
+  opacity:.75;
+  font-size:13px;
+  margin-top:15px;
+}
+
+/* İSTİFADƏÇİ PANELİ */
+#appSection{position:relative}
+#appSection>.panel:first-child{
+  border-top:2px solid rgba(0,229,255,.5);
+}
+.season-title{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+@media(max-width:600px){
+  header{padding:14px}
+  main{margin:18px auto}
+  .panel{padding:15px}
+  h1{font-size:23px}
+  #authSection{
+    margin:28px auto 40px;
+    padding:23px 18px;
+  }
+  #authSection h1{font-size:23px}
+  .header-label{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
+
 <body>
 
+<div id="snow" aria-hidden="true"></div>
+
+<div class="garland"></div>
+
 <header>
-  <div class="logo">ALTAP<span>.BIZ</span></div>
+  <div>
+    <span class="logo">ALTAP<span>.BIZ</span></span>
+    <span class="header-label">✦ YENİ İL XÜSUSİ ✦</span>
+  </div>
   <button id="logoutBtn" class="secondary hidden">Çıxış</button>
 </header>
 
@@ -56,25 +346,35 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
   <!-- GİRİŞ / QEYDİYYAT -->
   <section id="authSection" class="panel">
+    <div class="auth-tree">🎄</div>
+    <div class="new-year-tag">✦ 2027 • YENİ İL MÖVSÜMÜ ✦</div>
+
     <h1>ALTAP.BIZ-ə xoş gəlmisən</h1>
     <p>Xarici nömrələri seç, sifarişini yarat və hesabını idarə et.</p>
+
     <div class="tabs">
       <button id="loginTab" class="active">Daxil ol</button>
       <button id="registerTab" class="secondary">Qeydiyyat</button>
     </div>
+
     <form id="authForm">
       <label>E-poçt ünvanı</label>
       <input id="email" type="email" placeholder="example@gmail.com" required>
+
       <label>Şifrə</label>
       <input id="password" type="password" placeholder="Şifrənizi daxil edin" minlength="6" required>
+
       <button id="authSubmit" type="submit" style="width:100%">Daxil ol</button>
     </form>
-    <p class="small">Hesabınız yoxdursa, qeydiyyatdan keçin. Giriş məlumatlarınız Supabase Auth vasitəsilə qorunur.</p>
+
+    <p class="small">Giriş məlumatlarınız Supabase Auth vasitəsilə qorunur.</p>
+    <div class="auth-decoration">✦ ❄ ✦ ❄ ✦</div>
   </section>
 
   <!-- İSTİFADƏÇİ PANELİ -->
   <section id="appSection" class="hidden">
     <div class="panel">
+      <div class="season-title">🎄 ALTAP.BIZ • YENİ İL MÖVSÜMÜ</div>
       <div class="row">
         <div>
           <h1>Şəxsi kabinet</h1>
@@ -82,6 +382,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
         </div>
         <div class="status" id="roleBadge">İstifadəçi</div>
       </div>
+
       <div class="grid">
         <div class="number">
           <div class="muted">Hesab balansı</div>
@@ -101,13 +402,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
     </div>
 
     <section id="catalog" class="panel">
-      <h2>Xarici nömrələr</h2>
+      <h2>❄ Xarici nömrələr</h2>
       <p>Mövcud nömrələrə baxın və sifariş yaradın.</p>
       <div id="numberList" class="grid">Yüklənir...</div>
     </section>
 
     <section id="myOrders" class="panel hidden">
-      <h2>Sifariş tarixçəm</h2>
+      <h2>🎁 Sifariş tarixçəm</h2>
       <div id="ordersList">Yüklənir...</div>
     </section>
 
@@ -118,21 +419,28 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
         <form id="addNumberForm">
           <label>Telefon nömrəsi</label>
           <input id="newPhone" placeholder="+1 234 567 8900" required>
+
           <label>Ölkə</label>
           <input id="newCountry" placeholder="ABŞ, Türkiyə, İngiltərə..." required>
+
           <label>Xidmət</label>
           <input id="newService" placeholder="Telegram, WhatsApp və s." required>
+
           <label>Qiymət (AZN)</label>
           <input id="newPrice" type="number" min="0.01" step="0.01" placeholder="20" required>
+
           <label>Əlavə məlumat</label>
           <textarea id="newDescription" placeholder="Nömrə haqqında məlumat"></textarea>
+
           <button type="submit">Nömrəni əlavə et</button>
         </form>
       </div>
+
       <div class="panel">
         <h2>Bütün sifarişlər</h2>
         <div id="adminOrders">Yüklənir...</div>
       </div>
+
       <div class="panel">
         <h2>Nömrələrin idarə edilməsi</h2>
         <div id="adminNumbers">Yüklənir...</div>
@@ -141,9 +449,32 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   </section>
 </main>
 
-<footer>ALTAP.BIZ © 2026 — Bütün hüquqlar qorunur.</footer>
+<footer>
+  <div style="color:var(--gold);margin-bottom:9px">✦ ❄ ✦ 🎄 ✦ ❄ ✦</div>
+  ALTAP.BIZ © 2026 — Bütün hüquqlar qorunur.
+  <div style="margin-top:7px">Yeni iliniz mübarək!</div>
+</footer>
 
 <script>
+// QAR YAĞIŞI
+(function createSnow(){
+  const snow = document.getElementById("snow");
+  const count = window.innerWidth < 600 ? 38 : 75;
+
+  for(let i=0;i<count;i++){
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = Math.random() > .75 ? "❄" : "•";
+    flake.style.left = Math.random()*100 + "%";
+    flake.style.fontSize = (Math.random()*10+7) + "px";
+    flake.style.opacity = (Math.random()*.6+.25).toString();
+    flake.style.animationDuration = (Math.random()*9+7) + "s";
+    flake.style.animationDelay = (-Math.random()*15) + "s";
+    flake.style.setProperty("--drift",(Math.random()*100-50)+"px");
+    snow.appendChild(flake);
+  }
+})();
+
 const SUPABASE_URL = "https://fxidqmqoqlkijwdvvzyk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_o9BKKtPtpBUqUrx5cZYiqg_TXiWqYYg";
 
@@ -182,30 +513,33 @@ function dateText(value) {
 
 $("loginTab").onclick = () => {
   isRegister = false;
-  $("loginTab").className = "";
+  $("loginTab").className = "active";
   $("registerTab").className = "secondary";
   $("authSubmit").textContent = "Daxil ol";
 };
 
 $("registerTab").onclick = () => {
   isRegister = true;
-  $("registerTab").className = "";
+  $("registerTab").className = "active";
   $("loginTab").className = "secondary";
   $("authSubmit").textContent = "Qeydiyyatdan keç";
 };
 
 $("authForm").addEventListener("submit", async e => {
   e.preventDefault();
+
   const email = $("email").value.trim();
   const password = $("password").value;
   $("authSubmit").disabled = true;
 
   try {
     let result;
+
     if (isRegister) {
       result = await db.auth.signUp({email,password});
+
       if (!result.error && !result.data.session) {
-        message("Qeydiyyat yaradıldı. E-poçtunuza təsdiq məktubu göndərilib. E-poçtunuzu təsdiqləyib daxil olun.");
+        message("Qeydiyyat yaradıldı. E-poçt təsdiqi tələb olunursa, məktubu yoxlayın.");
       }
     } else {
       result = await db.auth.signInWithPassword({email,password});
@@ -213,6 +547,7 @@ $("authForm").addEventListener("submit", async e => {
 
     if (result.error) throw result.error;
     if (result.data.session) await loadApp(result.data.session.user);
+
   } catch(err) {
     message(err.message || "Əməliyyat alınmadı.","err");
   } finally {
@@ -333,6 +668,7 @@ async function placeOrder(id) {
 
 async function loadMyOrders() {
   const box = $("ordersList");
+
   const {data,error} = await db.from("orders")
     .select("*").eq("user_id",currentUser.id)
     .order("created_at",{ascending:false});
@@ -348,6 +684,7 @@ async function loadMyOrders() {
   }
 
   const ids = [...new Set(data.map(o => o.phone_number_id))];
+
   const {data:numbers} = await db.from("phone_numbers")
     .select("id,phone_number,country,service").in("id",ids);
 
@@ -355,9 +692,12 @@ async function loadMyOrders() {
 
   box.innerHTML = data.map(o => {
     const n = map[o.phone_number_id] || {};
+
     return `<div class="number" style="margin-bottom:10px">
-      <div class="row"><b>${escapeHTML(n.phone_number || "Nömrə")}</b>
-      <span class="status">${escapeHTML(o.status)}</span></div>
+      <div class="row">
+        <b>${escapeHTML(n.phone_number || "Nömrə")}</b>
+        <span class="status">${escapeHTML(o.status)}</span>
+      </div>
       <p>${escapeHTML(n.country || "")} · ${escapeHTML(n.service || "")}</p>
       <b>${Number(o.price).toFixed(2)} AZN</b>
       <p class="small">Tarix: ${dateText(o.created_at)}</p>
@@ -380,6 +720,7 @@ $("addNumberForm").addEventListener("submit",async e => {
   };
 
   const {error} = await db.from("phone_numbers").insert(item);
+
   if (error) {
     message(error.message,"err");
     return;
@@ -399,6 +740,7 @@ async function loadAdmin() {
 
 async function loadAdminOrders() {
   const box = $("adminOrders");
+
   const {data:orders,error} = await db.from("orders")
     .select("*").order("created_at",{ascending:false});
 
@@ -425,6 +767,7 @@ async function loadAdminOrders() {
 
   box.innerHTML = orders.map(o => {
     const n = phones[o.phone_number_id] || {};
+
     return `<div class="number" style="margin-bottom:12px">
       <b>${escapeHTML(n.phone_number || "Nömrə")}</b>
       <p>${escapeHTML(n.country || "")} · ${escapeHTML(n.service || "")}</p>
@@ -446,6 +789,7 @@ async function changeOrder(id,status,phoneId) {
   if (currentProfile?.role !== "admin") return;
 
   const note = $("note-" + id)?.value || "";
+
   const {error} = await db.from("orders")
     .update({status,admin_note:note})
     .eq("id",id);
@@ -456,9 +800,19 @@ async function changeOrder(id,status,phoneId) {
   }
 
   if (status === "completed") {
-    await db.from("phone_numbers").update({status:"sold"}).eq("id",phoneId);
+    const result = await db.from("phone_numbers")
+      .update({status:"sold"}).eq("id",phoneId);
+    if (result.error) {
+      message(result.error.message,"err");
+      return;
+    }
   } else if (status === "rejected") {
-    await db.from("phone_numbers").update({status:"available"}).eq("id",phoneId);
+    const result = await db.from("phone_numbers")
+      .update({status:"available"}).eq("id",phoneId);
+    if (result.error) {
+      message(result.error.message,"err");
+      return;
+    }
   }
 
   message("Sifariş statusu yeniləndi.");
@@ -469,6 +823,7 @@ async function changeOrder(id,status,phoneId) {
 
 async function loadAdminNumbers() {
   const box = $("adminNumbers");
+
   const {data,error} = await db.from("phone_numbers")
     .select("*").order("created_at",{ascending:false});
 
@@ -520,10 +875,12 @@ db.auth.onAuthStateChange((event,session) => {
 
 (async function init() {
   const {data,error} = await db.auth.getSession();
+
   if (error) {
     message(error.message,"err");
     return;
   }
+
   if (data.session) {
     try {
       await loadApp(data.session.user);
