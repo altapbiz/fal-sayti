@@ -4,164 +4,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xarici Nömrə Satışı</title>
+<title>Yeni il 2027 | Xarici Nömrələr</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+ min-height:100vh;
 }
 
-body {
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    background: #050505;
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    position: relative;
+.lights{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:8px;
+ background:repeating-linear-gradient(
+  90deg,#ffcc45 0 12px,transparent 12px 28px,
+  #e53935 28px 40px,transparent 40px 56px
+ );
+ box-shadow:0 0 15px #ffd700;
+ animation:blink .8s infinite alternate;
+ z-index:10;
 }
 
-body::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 20%, #49300055, transparent 35%),
-        radial-gradient(circle at 80% 80%, #72500033, transparent 35%);
-    pointer-events: none;
+@keyframes blink{
+ from{opacity:.45}
+ to{opacity:1}
 }
 
-.snow {
-    position: fixed;
-    top: -10px;
-    color: #fff;
-    animation: fall linear infinite;
-    opacity: .8;
-    pointer-events: none;
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ z-index:1;
+ pointer-events:none;
+ animation:fall linear infinite;
 }
 
-@keyframes fall {
-    to {
-        transform: translateY(110vh);
-    }
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
 }
 
-.container {
-    position: relative;
-    z-index: 2;
-    width: 90%;
-    max-width: 430px;
-    padding: 40px 25px;
-    text-align: center;
-    border: 1px solid #c99b36;
-    border-radius: 22px;
-    background: linear-gradient(145deg, #171717, #080808);
-    box-shadow: 0 0 35px #b8862833;
+.container{
+ position:relative;
+ z-index:2;
+ max-width:850px;
+ margin:auto;
+ padding:65px 20px;
+ text-align:center;
 }
 
-.logo {
-    width: 115px;
-    height: 115px;
-    margin: 0 auto 22px;
-    border: 2px solid #d6ad55;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    color: #e5bd68;
-    box-shadow: 0 0 20px #d6ad5544;
+.logo{
+ color:#ffd700;
+ font-size:34px;
+ font-weight:900;
+ letter-spacing:3px;
+ text-shadow:0 0 18px #c99b24;
 }
 
-.logo strong {
-    font-size: 27px;
-    letter-spacing: 2px;
+.subtitle{
+ color:#ddd;
+ margin-top:12px;
+ font-size:15px;
 }
 
-.logo span {
-    font-size: 13px;
-    margin-top: 5px;
-    letter-spacing: 3px;
+.year{
+ font-size:85px;
+ font-weight:900;
+ margin:35px 0 10px;
+ color:#ffd700;
+ text-shadow:0 0 30px #b8860b;
 }
 
-h1 {
-    color: #e7c477;
-    font-size: 25px;
-    line-height: 1.4;
-    margin-bottom: 15px;
+.heading{
+ color:#fff;
+ font-size:25px;
+ margin:20px 0;
 }
 
-.description {
-    color: #d0d0d0;
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: 25px;
+.countdown{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin:30px 0;
 }
 
-.number {
-    color: #d9b45f;
-    font-size: 16px;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
+.time-box{
+ background:linear-gradient(145deg,#242017,#100e09);
+ border:1px solid #b89637;
+ border-radius:15px;
+ padding:22px 5px;
+ box-shadow:0 0 18px #9c792522;
 }
 
-.whatsapp-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    padding: 17px 12px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #e5c16c, #a87920);
-    color: #090909;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: .3s;
+.time-box strong{
+ display:block;
+ font-size:38px;
+ color:#ffd700;
 }
 
-.whatsapp-button:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 20px #d6ad5577;
+.time-box span{
+ display:block;
+ color:#ddd;
+ font-size:13px;
+ margin-top:8px;
 }
 
-.whatsapp-button svg {
-    width: 23px;
-    height: 23px;
-    fill: currentColor;
+.date{
+ color:#e7c65d;
+ font-size:17px;
+ margin:25px 0;
 }
 
-.footer {
-    color: #888;
-    font-size: 12px;
-    margin-top: 25px;
+.message{
+ color:#ffd700;
+ font-size:23px;
+ font-weight:bold;
+ margin:30px 0;
 }
 
-.lights {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: repeating-linear-gradient(
-        90deg,
-        #e6c46b 0 12px,
-        transparent 12px 25px,
-        #fff 25px 37px,
-        transparent 37px 50px
-    );
-    animation: blink 1s infinite alternate;
+.card{
+ background:linear-gradient(145deg,#211d12,#0c0b09);
+ border:1px solid #b89637;
+ border-radius:20px;
+ padding:35px 20px;
+ margin-top:45px;
+ box-shadow:0 0 25px #b8860b22;
 }
 
-@keyframes blink {
-    from { opacity: .35; }
-    to { opacity: 1; }
+.card h2{
+ color:#ffd700;
+ font-size:25px;
+ margin-bottom:15px;
+}
+
+.card p{
+ color:#ddd;
+ line-height:1.7;
+ margin-bottom:22px;
+}
+
+.buy{
+ display:inline-block;
+ text-decoration:none;
+ background:linear-gradient(90deg,#b68a20,#ffe18a,#b68a20);
+ color:#151009;
+ font-weight:900;
+ padding:17px 30px;
+ border-radius:50px;
+ transition:.3s;
+}
+
+.buy:hover{
+ transform:scale(1.05);
+ box-shadow:0 0 25px #ffd700;
+}
+
+.phone{
+ color:#aaa;
+ font-size:13px;
+ margin-top:18px;
+}
+
+footer{
+ margin-top:50px;
+ color:#777;
+ font-size:12px;
+}
+
+@media(max-width:500px){
+ .year{font-size:65px}
+ .heading{font-size:20px}
+ .countdown{gap:7px}
+ .time-box{padding:17px 3px}
+ .time-box strong{font-size:29px}
+ .time-box span{font-size:11px}
+ .logo{font-size:27px}
 }
 </style>
 </head>
@@ -172,49 +195,110 @@ h1 {
 
 <div class="container">
 
-    <div class="logo">
-        <strong>2026</strong>
-        <span>2027</span>
-    </div>
+ <div class="logo">YENİ İL 2027</div>
+ <div class="subtitle">Yeni arzular, yeni ümidlər, yeni başlanğıclar!</div>
 
-    <h1>Xarici nömrə almaq istəyənlər üçün</h1>
+ <div class="year">2027</div>
 
-    <p class="description">
-        WhatsApp üçün xarici nömrə əldə etmək istəyirsiniz?
-        Sifariş və ətraflı məlumat üçün bizimlə əlaqə saxlayın.
-    </p>
+ <div class="heading">YENİ İLƏ QALAN VAXT</div>
 
-    <div class="number">
-        WhatsApp: +995 574 ** ** 07
-    </div>
+ <div class="countdown" id="countdown">
 
-    <a class="whatsapp-button"
-       href="https://wa.me/995574236807"
-       target="_blank">
+  <div class="time-box">
+   <strong id="days">00</strong>
+   <span>GÜN</span>
+  </div>
 
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.4 2.08 7.75L.5 31.5l7.95-2.08A15.4 15.4 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5zm0 28.3c-2.4 0-4.75-.65-6.8-1.9l-.48-.28-4.72 1.23 1.26-4.6-.31-.5A12.76 12.76 0 1 1 16 28.8zm7-9.55c-.38-.19-2.25-1.11-2.6-1.24-.35-.13-.6-.19-.85.19-.25.38-.98 1.24-1.2 1.49-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1.01-1.89-2.26-2.11-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.17-2.81-.31-.74-.63-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.67 4.08 6.47 5.72.9.39 1.6.63 2.15.8.9.29 1.72.25 2.37.15.72-.11 2.25-.92 2.57-1.81.32-.89.32-1.65.22-1.81-.09-.16-.34-.25-.72-.44z"/>
-        </svg>
+  <div class="time-box">
+   <strong id="hours">00</strong>
+   <span>SAAT</span>
+  </div>
 
-        XARİCİ NÖMRƏ AL
-    </a>
+  <div class="time-box">
+   <strong id="minutes">00</strong>
+   <span>DƏQİQƏ</span>
+  </div>
 
-    <div class="footer">
-        2026 – 2027
-    </div>
+  <div class="time-box">
+   <strong id="seconds">00</strong>
+   <span>SANİYƏ</span>
+  </div>
+
+ </div>
+
+ <div class="date">31 dekabr 2026 → 1 yanvar 2027</div>
+
+ <div class="message" id="greeting">
+  Yeni ilə birlikdə geri sayaq!
+ </div>
+
+ <div class="card">
+
+  <h2>XARİCİ NÖMRƏLƏR</h2>
+
+  <p>
+   İstədiyiniz ölkəyə uyğun nömrələri əldə etmək üçün
+   bizimlə əlaqə saxlayın.
+  </p>
+
+  <a class="buy"
+     href="https://wa.me/995574236807"
+     target="_blank">
+     XARİCİ NÖMRƏ AL
+  </a>
+
+  <div class="phone">
+   WhatsApp: +995 574 ** ** ** 07
+  </div>
+
+ </div>
+
+ <footer>
+  © 2026–2027 | Bütün hüquqlar qorunur.
+ </footer>
 
 </div>
 
 <script>
-for (let i = 0; i < 35; i++) {
-    const snow = document.createElement("div");
-    snow.className = "snow";
-    snow.textContent = "•";
-    snow.style.left = Math.random() * 100 + "vw";
-    snow.style.fontSize = (5 + Math.random() * 8) + "px";
-    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
-    snow.style.animationDelay = Math.random() * 5 + "s";
-    document.body.appendChild(snow);
+// Bakı vaxtı ilə 1 yanvar 2027, saat 00:00
+const target = Date.UTC(2026,11,31,20,0,0);
+
+function updateCountdown(){
+
+ const now = Date.now();
+ let diff = Math.max(0,target-now);
+
+ const days = Math.floor(diff/86400000);
+ const hours = Math.floor((diff%86400000)/3600000);
+ const minutes = Math.floor((diff%3600000)/60000);
+ const seconds = Math.floor((diff%60000)/1000);
+
+ document.getElementById("days").textContent=days;
+ document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+
+ if(diff===0){
+  document.getElementById("greeting").textContent=
+  "🎉 YENİ İLİNİZ MÜBARƏK! 🎉";
+  clearInterval(timer);
+ }
+}
+
+updateCountdown();
+const timer=setInterval(updateCountdown,1000);
+
+// Qar animasiyası
+for(let i=0;i<45;i++){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent="❄";
+ snow.style.left=Math.random()*100+"%";
+ snow.style.fontSize=(10+Math.random()*15)+"px";
+ snow.style.opacity=Math.random();
+ snow.style.animationDuration=(5+Math.random()*10)+"s";
+ snow.style.animationDelay=(-Math.random()*10)+"s";
+ document.body.appendChild(snow);
 }
 </script>
 
