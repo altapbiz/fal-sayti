@@ -5,397 +5,216 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xarici Nömrə Satışı</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-font-family:Montserrat,Arial,sans-serif;
-background:#080a0b;
-color:#fff;
-min-height:100vh;
-overflow-x:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body:before{
-content:"";
-position:fixed;
-inset:0;
-background:radial-gradient(ellipse at 50% 0%,#a17b3520,transparent 55%);
-pointer-events:none;
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #050505;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
 }
 
-.top-lights{
-height:5px;
-display:flex;
-justify-content:space-around;
-background:#c6a45d;
-box-shadow:0 0 18px #d5b45f;
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #49300055, transparent 35%),
+        radial-gradient(circle at 80% 80%, #72500033, transparent 35%);
+    pointer-events: none;
 }
 
-.top-lights span{
-width:9px;
-height:9px;
-border-radius:50%;
-background:#fff0a6;
-box-shadow:0 0 14px #ffe69a;
-animation:blink 1s infinite alternate;
-}
-.top-lights span:nth-child(2n){animation-delay:.4s}
-.top-lights span:nth-child(3n){background:#a6ffd2;animation-delay:.7s}
-
-@keyframes blink{
-from{opacity:.25;transform:scale(.7)}
-to{opacity:1;transform:scale(1.3)}
+.snow {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    animation: fall linear infinite;
+    opacity: .8;
+    pointer-events: none;
 }
 
-header{
-max-width:1050px;
-margin:auto;
-padding:25px 20px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #ffffff15;
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
 }
 
-.brand{
-display:flex;
-align-items:center;
-gap:13px;
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 430px;
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid #c99b36;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #171717, #080808);
+    box-shadow: 0 0 35px #b8862833;
 }
 
-.brand-icon{
-width:43px;
-height:43px;
-border:1px solid #c6a45d;
-border-radius:12px;
-display:grid;
-place-items:center;
-color:#e5c578;
-font-size:20px;
+.logo {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 22px;
+    border: 2px solid #d6ad55;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #e5bd68;
+    box-shadow: 0 0 20px #d6ad5544;
 }
 
-.brand-name{
-font-size:13px;
-font-weight:800;
-letter-spacing:1.5px;
+.logo strong {
+    font-size: 27px;
+    letter-spacing: 2px;
 }
 
-.brand-name small{
-display:block;
-font-size:9px;
-font-weight:500;
-color:#c2a765;
-letter-spacing:2px;
-margin-top:5px;
+.logo span {
+    font-size: 13px;
+    margin-top: 5px;
+    letter-spacing: 3px;
 }
 
-.year{
-color:#d8bb78;
-font-size:13px;
-letter-spacing:2px;
+h1 {
+    color: #e7c477;
+    font-size: 25px;
+    line-height: 1.4;
+    margin-bottom: 15px;
 }
 
-main{
-max-width:850px;
-margin:55px auto;
-padding:0 20px;
-text-align:center;
+.description {
+    color: #d0d0d0;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
 }
 
-.badge{
-display:inline-block;
-padding:10px 22px;
-border:1px solid #c6a45d70;
-border-radius:30px;
-font-size:10px;
-letter-spacing:2px;
-color:#e3c77f;
-margin-bottom:30px;
+.number {
+    color: #d9b45f;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
 }
 
-.logo{
-width:145px;
-height:145px;
-border:2px solid #c9aa62;
-border-radius:50%;
-margin:0 auto 28px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-background:linear-gradient(145deg,#262219,#090b0c);
-box-shadow:0 0 35px #c9a65c30,inset 0 0 20px #c9a65c15;
+.whatsapp-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 17px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e5c16c, #a87920);
+    color: #090909;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .3s;
 }
 
-.logo strong{
-font-size:29px;
-color:#f0d38b;
-letter-spacing:2px;
+.whatsapp-button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #d6ad5577;
 }
 
-.logo i{
-color:#c9aa62;
-font-size:17px;
-margin:5px 0;
+.whatsapp-button svg {
+    width: 23px;
+    height: 23px;
+    fill: currentColor;
 }
 
-.logo small{
-font-size:11px;
-letter-spacing:4px;
-color:#fff;
+.footer {
+    color: #888;
+    font-size: 12px;
+    margin-top: 25px;
 }
 
-h1{
-font-size:clamp(27px,5vw,43px);
-font-weight:800;
-line-height:1.3;
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: repeating-linear-gradient(
+        90deg,
+        #e6c46b 0 12px,
+        transparent 12px 25px,
+        #fff 25px 37px,
+        transparent 37px 50px
+    );
+    animation: blink 1s infinite alternate;
 }
 
-h1 span{color:#d9b96c}
-
-.intro{
-max-width:570px;
-margin:18px auto 35px;
-font-size:14px;
-line-height:2;
-color:#aaa;
-}
-
-.panel{
-max-width:570px;
-margin:auto;
-padding:35px 25px;
-border:1px solid #b89a5b55;
-border-radius:20px;
-background:linear-gradient(145deg,#191a19,#101112);
-box-shadow:0 20px 60px #0008;
-}
-
-.main-icon{
-font-size:36px;
-color:#d9ba71;
-margin-bottom:20px;
-}
-
-.panel h2{
-font-size:20px;
-line-height:1.6;
-margin-bottom:13px;
-}
-
-.panel p{
-font-size:13px;
-color:#aaa;
-line-height:2;
-margin-bottom:25px;
-}
-
-.features{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-bottom:27px;
-}
-
-.feature{
-padding:20px 8px;
-background:#ffffff08;
-border:1px solid #ffffff12;
-border-radius:13px;
-}
-
-.feature i{
-font-size:22px;
-color:#d8b76b;
-}
-
-.feature span{
-display:block;
-margin-top:12px;
-font-size:10px;
-color:#ddd;
-font-weight:600;
-}
-
-.buy{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:12px;
-width:100%;
-padding:18px 10px;
-border-radius:10px;
-background:linear-gradient(110deg,#a47e3c,#e8ce89,#b18b48);
-color:#111;
-font-size:13px;
-font-weight:800;
-letter-spacing:1px;
-text-decoration:none;
-transition:.3s;
-}
-
-.buy:hover{
-transform:translateY(-3px);
-box-shadow:0 10px 30px #d5b66a40;
-}
-
-.buy i{font-size:21px}
-
-.phone{
-margin-top:18px;
-font-size:13px;
-letter-spacing:2px;
-color:#d8bb78;
-}
-
-footer{
-border-top:1px solid #ffffff12;
-text-align:center;
-padding:27px 15px;
-font-size:10px;
-letter-spacing:1.5px;
-color:#777;
-line-height:2;
-}
-
-footer strong{color:#d8bb78}
-
-.snow{
-position:fixed;
-top:-15px;
-color:#fff;
-pointer-events:none;
-animation:fall linear infinite;
-z-index:10;
-}
-
-@keyframes fall{
-to{transform:translateY(110vh) rotate(360deg)}
-}
-
-@media(max-width:500px){
-header{padding:20px 14px}
-.brand-name{font-size:11px}
-.year{font-size:10px}
-main{margin:40px auto}
-.panel{padding:28px 17px}
+@keyframes blink {
+    from { opacity: .35; }
+    to { opacity: 1; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="top-lights">
-<span></span><span></span><span></span><span></span>
-<span></span><span></span><span></span><span></span>
-<span></span><span></span><span></span><span></span>
-</div>
+<div class="lights"></div>
 
-<header>
-<div class="brand">
-<div class="brand-icon">
-<i class="fa-solid fa-earth-americas"></i>
-</div>
-<div class="brand-name">
-XARİCİ NÖMRƏLƏR
-<small>NÖMRƏ SATIŞI</small>
-</div>
-</div>
-<div class="year">2026 — 2027</div>
-</header>
+<div class="container">
 
-<main>
+    <div class="logo">
+        <strong>2026</strong>
+        <span>2027</span>
+    </div>
 
-<div class="badge">
-YENİ İL · 2027
-</div>
+    <h1>Xarici nömrə almaq istəyənlər üçün</h1>
 
-<div class="logo">
-<strong>2026</strong>
-<i class="fa-solid fa-star"></i>
-<small>2027</small>
-</div>
+    <p class="description">
+        WhatsApp üçün xarici nömrə əldə etmək istəyirsiniz?
+        Sifariş və ətraflı məlumat üçün bizimlə əlaqə saxlayın.
+    </p>
 
-<h1>XARİCİ <span>NÖMRƏ SATIŞI</span></h1>
+    <div class="number">
+        WhatsApp: +995 574 ** ** 07
+    </div>
 
-<p class="intro">
-İstədiyiniz ölkəyə uyğun WhatsApp nömrəsi əldə edin.
-Seçiminizi edin, sifarişinizi birbaşa bizimlə əlaqə saxlayaraq tamamlayın.
-</p>
+    <a class="whatsapp-button"
+       href="https://wa.me/995574236807"
+       target="_blank">
 
-<section class="panel">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 .5C7.45.5.5 7.45.5 16c0 2.73.72 5.4 2.08 7.75L.5 31.5l7.95-2.08A15.4 15.4 0 0 0 16 31.5c8.55 0 15.5-6.95 15.5-15.5S24.55.5 16 .5zm0 28.3c-2.4 0-4.75-.65-6.8-1.9l-.48-.28-4.72 1.23 1.26-4.6-.31-.5A12.76 12.76 0 1 1 16 28.8zm7-9.55c-.38-.19-2.25-1.11-2.6-1.24-.35-.13-.6-.19-.85.19-.25.38-.98 1.24-1.2 1.49-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1.01-1.89-2.26-2.11-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.17-2.81-.31-.74-.63-.64-.85-.65h-.73c-.25 0-.66.09-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.67 1.55 3.92c.19.25 2.67 4.08 6.47 5.72.9.39 1.6.63 2.15.8.9.29 1.72.25 2.37.15.72-.11 2.25-.92 2.57-1.81.32-.89.32-1.65.22-1.81-.09-.16-.34-.25-.72-.44z"/>
+        </svg>
 
-<div class="main-icon">
-<i class="fa-solid fa-sim-card"></i>
-</div>
+        XARİCİ NÖMRƏ AL
+    </a>
 
-<h2>Xarici nömrə almaq istəyənlər üçün</h2>
-
-<p>
-Müxtəlif ölkələrə uyğun nömrələr.
-İstədiyiniz ölkənin nömrəsini əldə edərək WhatsApp istifadə edə bilərsiniz.
-</p>
-
-<div class="features">
-
-<div class="feature">
-<i class="fa-solid fa-globe"></i>
-<span>XARİCİ ÖLKƏLƏR</span>
-</div>
-
-<div class="feature">
-<i class="fa-brands fa-whatsapp"></i>
-<span>WHATSAPP NÖMRƏLƏRİ</span>
-</div>
-
-<div class="feature">
-<i class="fa-solid fa-headset"></i>
-<span>ƏLAQƏ VƏ MƏLUMAT</span>
-</div>
-
-<div class="feature">
-<i class="fa-solid fa-cart-shopping"></i>
-<span>SİFARİŞ</span>
-</div>
+    <div class="footer">
+        2026 – 2027
+    </div>
 
 </div>
-
-<a class="buy"
-href="https://wa.me/995574236807"
-target="_blank">
-<i class="fa-brands fa-whatsapp"></i>
-XARİCİ NÖMRƏ AL
-</a>
-
-<div class="phone">
-+995 574 23 68 07
-</div>
-
-</section>
-</main>
-
-<footer>
-© 2026–2027
-<strong>XARİCİ NÖMRƏ SATIŞI</strong>
-<br>
-BÜTÜN HÜQUQLAR QORUNUR
-</footer>
 
 <script>
-for(let i=0;i<35;i++){
-let s=document.createElement("div");
-s.className="snow";
-s.textContent="❄";
-s.style.left=Math.random()*100+"%";
-s.style.animationDuration=(6+Math.random()*9)+"s";
-s.style.animationDelay=Math.random()*8+"s";
-s.style.fontSize=(9+Math.random()*12)+"px";
-s.style.opacity=.3+Math.random()*.7;
-document.body.appendChild(s);
+for (let i = 0; i < 35; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "•";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (5 + Math.random() * 8) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(snow);
 }
 </script>
 
