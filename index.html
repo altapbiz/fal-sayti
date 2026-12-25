@@ -1,215 +1,403 @@
+
 <!DOCTYPE html>
 <html lang="az">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080c16">
-<title>Xəbərçi TV | Rəsmi Xəbər Portalı</title>
-<meta name="description" content="Xəbərçi TV – Azərbaycandan və dünyadan ən son xəbərlər, reklam və media əməkdaşlığı.">
+<title>Xarici Nömrə Satışı</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
-font-family:Arial,sans-serif;
-background:#080c16;
+font-family:Montserrat,Arial,sans-serif;
+background:#080a0b;
 color:#fff;
-line-height:1.6;
+min-height:100vh;
+overflow-x:hidden;
 }
-.container{max-width:1050px;margin:auto;padding:25px 18px}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+background:radial-gradient(ellipse at 50% 0%,#a17b3520,transparent 55%);
+pointer-events:none;
+}
+
+.top-lights{
+height:5px;
+display:flex;
+justify-content:space-around;
+background:#c6a45d;
+box-shadow:0 0 18px #d5b45f;
+}
+
+.top-lights span{
+width:9px;
+height:9px;
+border-radius:50%;
+background:#fff0a6;
+box-shadow:0 0 14px #ffe69a;
+animation:blink 1s infinite alternate;
+}
+.top-lights span:nth-child(2n){animation-delay:.4s}
+.top-lights span:nth-child(3n){background:#a6ffd2;animation-delay:.7s}
+
+@keyframes blink{
+from{opacity:.25;transform:scale(.7)}
+to{opacity:1;transform:scale(1.3)}
+}
+
 header{
-display:flex;justify-content:space-between;
-align-items:center;padding:15px 0;
-border-bottom:1px solid #ffffff18;
+max-width:1050px;
+margin:auto;
+padding:25px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff15;
 }
-.logo{font-size:22px;font-weight:900}
-.logo span{color:#ed3155}
-nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:13px}
-.hero{text-align:center;padding:65px 10px 35px}
-.tag{
-color:#ff829b;background:#ed31551b;
-padding:8px 15px;border-radius:30px;
-font-size:11px;font-weight:bold;
+
+.brand{
+display:flex;
+align-items:center;
+gap:13px;
 }
-h1{font-size:clamp(30px,6vw,50px);margin:22px 0 12px}
-.hero p{color:#aab3c3;max-width:600px;margin:auto}
-.profile{
-max-width:760px;margin:25px auto;
-padding:25px;background:#131d2e;
-border:1px solid #ffffff18;border-radius:22px;
+
+.brand-icon{
+width:43px;
+height:43px;
+border:1px solid #c6a45d;
+border-radius:12px;
+display:grid;
+place-items:center;
+color:#e5c578;
+font-size:20px;
 }
-.profile-top{display:flex;align-items:center;gap:18px}
-.avatar{
-width:90px;height:90px;min-width:90px;
-border-radius:50%;background:linear-gradient(140deg,#f04464,#74132c);
-display:flex;align-items:center;justify-content:center;
-font-weight:900;font-size:20px;
-border:4px solid #fff;
+
+.brand-name{
+font-size:13px;
+font-weight:800;
+letter-spacing:1.5px;
 }
-.name{font-size:23px;font-weight:900}
-.username{color:#aab3c3}
-.verified{color:#61c8e9;font-size:12px;margin-top:5px}
-.stats{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:10px;margin:25px 0;
+
+.brand-name small{
+display:block;
+font-size:9px;
+font-weight:500;
+color:#c2a765;
+letter-spacing:2px;
+margin-top:5px;
 }
-.stat{
-text-align:center;background:#ffffff08;
-border:1px solid #ffffff12;
-border-radius:14px;padding:14px 5px;
+
+.year{
+color:#d8bb78;
+font-size:13px;
+letter-spacing:2px;
 }
-.stat strong{display:block;font-size:24px}
-.stat small{color:#aab3c3}
-.bio{
-border-top:1px solid #ffffff18;
-padding-top:18px;white-space:pre-line;
+
+main{
+max-width:850px;
+margin:55px auto;
+padding:0 20px;
+text-align:center;
 }
-.bio-title,.section-title{
-font-size:12px;color:#ed7189;
-font-weight:bold;letter-spacing:2px;
-margin-bottom:12px;
+
+.badge{
+display:inline-block;
+padding:10px 22px;
+border:1px solid #c6a45d70;
+border-radius:30px;
+font-size:10px;
+letter-spacing:2px;
+color:#e3c77f;
+margin-bottom:30px;
 }
-.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{
-padding:13px 20px;border-radius:12px;
-text-decoration:none;font-weight:bold;font-size:14px;
+
+.logo{
+width:145px;
+height:145px;
+border:2px solid #c9aa62;
+border-radius:50%;
+margin:0 auto 28px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(145deg,#262219,#090b0c);
+box-shadow:0 0 35px #c9a65c30,inset 0 0 20px #c9a65c15;
 }
-.red{background:#ed3155;color:white}
-.outline{border:1px solid #ffffff35;color:white}
-section.content{
-margin:35px auto;padding:30px;
-background:#111a29;border:1px solid #ffffff12;
-border-radius:20px;max-width:760px;
+
+.logo strong{
+font-size:29px;
+color:#f0d38b;
+letter-spacing:2px;
 }
-.content h2{font-size:25px;margin-bottom:12px}
-.content p{color:#b5bdcc}
+
+.logo i{
+color:#c9aa62;
+font-size:17px;
+margin:5px 0;
+}
+
+.logo small{
+font-size:11px;
+letter-spacing:4px;
+color:#fff;
+}
+
+h1{
+font-size:clamp(27px,5vw,43px);
+font-weight:800;
+line-height:1.3;
+}
+
+h1 span{color:#d9b96c}
+
+.intro{
+max-width:570px;
+margin:18px auto 35px;
+font-size:14px;
+line-height:2;
+color:#aaa;
+}
+
+.panel{
+max-width:570px;
+margin:auto;
+padding:35px 25px;
+border:1px solid #b89a5b55;
+border-radius:20px;
+background:linear-gradient(145deg,#191a19,#101112);
+box-shadow:0 20px 60px #0008;
+}
+
+.main-icon{
+font-size:36px;
+color:#d9ba71;
+margin-bottom:20px;
+}
+
+.panel h2{
+font-size:20px;
+line-height:1.6;
+margin-bottom:13px;
+}
+
+.panel p{
+font-size:13px;
+color:#aaa;
+line-height:2;
+margin-bottom:25px;
+}
+
 .features{
-display:grid;grid-template-columns:repeat(2,1fr);
-gap:12px;margin-top:20px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-bottom:27px;
 }
+
 .feature{
-padding:17px;background:#ffffff08;
-border:1px solid #ffffff12;border-radius:13px;
+padding:20px 8px;
+background:#ffffff08;
+border:1px solid #ffffff12;
+border-radius:13px;
 }
-.feature strong{display:block;margin-bottom:5px}
-.feature span{color:#aab3c3;font-size:13px}
-.contact{
-background:linear-gradient(135deg,#371323,#151c2c);
-border:1px solid #ed315555;
+
+.feature i{
+font-size:22px;
+color:#d8b76b;
 }
-.contact .btn{display:inline-block;margin-top:20px}
+
+.feature span{
+display:block;
+margin-top:12px;
+font-size:10px;
+color:#ddd;
+font-weight:600;
+}
+
+.buy{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+width:100%;
+padding:18px 10px;
+border-radius:10px;
+background:linear-gradient(110deg,#a47e3c,#e8ce89,#b18b48);
+color:#111;
+font-size:13px;
+font-weight:800;
+letter-spacing:1px;
+text-decoration:none;
+transition:.3s;
+}
+
+.buy:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 30px #d5b66a40;
+}
+
+.buy i{font-size:21px}
+
+.phone{
+margin-top:18px;
+font-size:13px;
+letter-spacing:2px;
+color:#d8bb78;
+}
+
 footer{
-text-align:center;color:#788397;
-padding:30px 10px;font-size:12px;
-border-top:1px solid #ffffff15;margin-top:35px;
+border-top:1px solid #ffffff12;
+text-align:center;
+padding:27px 15px;
+font-size:10px;
+letter-spacing:1.5px;
+color:#777;
+line-height:2;
 }
-@media(max-width:550px){
-nav{display:none}
-.profile{padding:18px}
-.avatar{width:72px;height:72px;min-width:72px;font-size:16px}
-.name{font-size:19px}
-.stat strong{font-size:20px}
-.features{grid-template-columns:1fr}
-.buttons{display:grid}
-.btn{text-align:center}
+
+footer strong{color:#d8bb78}
+
+.snow{
+position:fixed;
+top:-15px;
+color:#fff;
+pointer-events:none;
+animation:fall linear infinite;
+z-index:10;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg)}
+}
+
+@media(max-width:500px){
+header{padding:20px 14px}
+.brand-name{font-size:11px}
+.year{font-size:10px}
+main{margin:40px auto}
+.panel{padding:28px 17px}
 }
 </style>
 </head>
+
 <body>
-<div class="container">
+
+<div class="top-lights">
+<span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span>
+</div>
+
 <header>
-<div class="logo">XƏBƏRÇİ <span>TV</span></div>
-<nav>
-<a href="#haqqimizda">Haqqımızda</a>
-<a href="#reklam">Reklam</a>
-<a href="#elaqe">Əlaqə</a>
-</nav>
+<div class="brand">
+<div class="brand-icon">
+<i class="fa-solid fa-earth-americas"></i>
+</div>
+<div class="brand-name">
+XARİCİ NÖMRƏLƏR
+<small>NÖMRƏ SATIŞI</small>
+</div>
+</div>
+<div class="year">2026 — 2027</div>
 </header>
-<div class="hero">
-<span class="tag">AZƏRBAYCAN • DÜNYA • GÜNDƏM</span>
-<h1>Rəsmi Xəbər Portalı</h1>
-<p>Azərbaycanda və dünyada baş verən ən son hadisələr, operativ xəbərlər və aktual gündəm bir ünvanda!</p>
+
+<main>
+
+<div class="badge">
+YENİ İL · 2027
 </div>
-<div class="profile">
-<div class="profile-top">
-<div class="avatar">XƏBƏRÇİ<br>TV</div>
-<div>
-<div class="name">🇦🇿 Rəsmi Xəbər Portalı</div>
-<div class="username">@xeberchitv</div>
-<div class="verified">● Rəsmi TikTok səhifəmiz</div>
+
+<div class="logo">
+<strong>2026</strong>
+<i class="fa-solid fa-star"></i>
+<small>2027</small>
 </div>
-</div>
-<div class="stats">
-<div class="stat">
-<strong>10</strong>
-<small>İzləyir</small>
-</div>
-<div class="stat">
-<strong>41,413</strong>
-<small>İzləyici</small>
-</div>
-<div class="stat">
-<strong>846,564</strong>
-<small>Bəyənmə</small>
-</div>
-</div>
-<div class="bio">
-<div class="bio-title">TIKTOK BIO</div>
-🗞️ Hər gün yeni xəbər!
-🇦🇿 Ölkədə baş verənlər
-🌍 Dünyada yaşananlar
-🔴 Gündəm bir ünvanda!
-</div>
-<div class="buttons">
-<a class="btn red" href="https://www.tiktok.com/@xeberchitv" target="_blank">TikTok səhifəmiz ↗</a>
-<a class="btn outline" href="https://altap.biz">ALTAP.BIZ</a>
-</div>
-</div>
-<section class="content" id="haqqimizda">
-<div class="section-title">HAQQIMIZDA</div>
-<h2>Xəbərçi TV – Gündəm bir ünvanda!</h2>
-<p>Xəbərçi TV olaraq Azərbaycanda və dünyada baş verən hadisələri izləyicilərimizə çatdırırıq. Məqsədimiz operativ, aktual və maraqlı xəbərləri geniş auditoriyaya təqdim etməkdir.</p>
-<div class="features">
-<div class="feature">
-<strong>Azərbaycan xəbərləri</strong>
-<span>Ölkədə baş verən aktual hadisələr.</span>
-</div>
-<div class="feature">
-<strong>Dünya xəbərləri</strong>
-<span>Beynəlxalq gündəmdən son məlumatlar.</span>
-</div>
-<div class="feature">
-<strong>Video xəbərlər</strong>
-<span>TikTok platformasında gündəlik paylaşımlar.</span>
-</div>
-<div class="feature">
-<strong>Geniş auditoriya</strong>
-<span>41 mindən çox TikTok izləyicisi.</span>
-</div>
-</div>
-</section>
-<section class="content contact" id="reklam">
-<div class="section-title">BİZNES VƏ ƏMƏKDAŞLIQ</div>
-<h2>Reklam əməkdaşlığı</h2>
-<p>
-Xəbərçi TV səhifəsində reklam yerləşdirmək və qarşılıqlı əməkdaşlıq etmək istəyən şirkətlər, brendlər, biznes sahibləri və digər sosial media səhifələri bizimlə əlaqə saxlaya bilərlər.
-<br><br>
-TikTok reklamları, video inteqrasiyalar, səhifələrarası reklam mübadiləsi və uzunmüddətli media əməkdaşlığı təkliflərinə açığıq.
-<br><br>
-Reklam və əməkdaşlıq təkliflərinizi bizə göndərin. Hər bir müraciət nəzərdən keçirilir.
+
+<h1>XARİCİ <span>NÖMRƏ SATIŞI</span></h1>
+
+<p class="intro">
+İstədiyiniz ölkəyə uyğun WhatsApp nömrəsi əldə edin.
+Seçiminizi edin, sifarişinizi birbaşa bizimlə əlaqə saxlayaraq tamamlayın.
 </p>
-<a class="btn red" href="https://www.tiktok.com/@xeberchitv" target="_blank">Əməkdaşlıq üçün yazın ↗</a>
-</section>
-<section class="content" id="elaqe">
-<div class="section-title">ƏLAQƏ</div>
-<h2>Bizimlə əlaqə saxlayın</h2>
-<p>Reklam, əməkdaşlıq və digər biznes təklifləri üçün TikTok hesabımıza müraciət edə bilərsiniz.</p>
-<div class="buttons">
-<a class="btn red" href="https://www.tiktok.com/@xeberchitv" target="_blank">TikTok mesajı göndər ↗</a>
+
+<section class="panel">
+
+<div class="main-icon">
+<i class="fa-solid fa-sim-card"></i>
 </div>
+
+<h2>Xarici nömrə almaq istəyənlər üçün</h2>
+
+<p>
+Müxtəlif ölkələrə uyğun nömrələr.
+İstədiyiniz ölkənin nömrəsini əldə edərək WhatsApp istifadə edə bilərsiniz.
+</p>
+
+<div class="features">
+
+<div class="feature">
+<i class="fa-solid fa-globe"></i>
+<span>XARİCİ ÖLKƏLƏR</span>
+</div>
+
+<div class="feature">
+<i class="fa-brands fa-whatsapp"></i>
+<span>WHATSAPP NÖMRƏLƏRİ</span>
+</div>
+
+<div class="feature">
+<i class="fa-solid fa-headset"></i>
+<span>ƏLAQƏ VƏ MƏLUMAT</span>
+</div>
+
+<div class="feature">
+<i class="fa-solid fa-cart-shopping"></i>
+<span>SİFARİŞ</span>
+</div>
+
+</div>
+
+<a class="buy"
+href="https://wa.me/995574236807"
+target="_blank">
+<i class="fa-brands fa-whatsapp"></i>
+XARİCİ NÖMRƏ AL
+</a>
+
+<div class="phone">
++995 574 23 68 07
+</div>
+
 </section>
+</main>
+
 <footer>
-© 2026 Xəbərçi TV. Bütün hüquqlar qorunur.<br>
-Rəsmi TikTok: @xeberchitv
+© 2026–2027
+<strong>XARİCİ NÖMRƏ SATIŞI</strong>
+<br>
+BÜTÜN HÜQUQLAR QORUNUR
 </footer>
-</div>
+
+<script>
+for(let i=0;i<35;i++){
+let s=document.createElement("div");
+s.className="snow";
+s.textContent="❄";
+s.style.left=Math.random()*100+"%";
+s.style.animationDuration=(6+Math.random()*9)+"s";
+s.style.animationDelay=Math.random()*8+"s";
+s.style.fontSize=(9+Math.random()*12)+"px";
+s.style.opacity=.3+Math.random()*.7;
+document.body.appendChild(s);
+}
+</script>
+
 </body>
 </html>
