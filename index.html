@@ -165,12 +165,6 @@ body{
  box-shadow:0 0 25px #ffd700;
 }
 
-.phone{
- color:#aaa;
- font-size:13px;
- margin-top:18px;
-}
-
 footer{
  margin-top:50px;
  color:#777;
@@ -196,13 +190,16 @@ footer{
 <div class="container">
 
  <div class="logo">YENİ İL 2027</div>
- <div class="subtitle">Yeni arzular, yeni ümidlər, yeni başlanğıclar!</div>
+
+ <div class="subtitle">
+ Yeni arzular, yeni ümidlər, yeni başlanğıclar!
+ </div>
 
  <div class="year">2027</div>
 
  <div class="heading">YENİ İLƏ QALAN VAXT</div>
 
- <div class="countdown" id="countdown">
+ <div class="countdown">
 
   <div class="time-box">
    <strong id="days">00</strong>
@@ -226,7 +223,9 @@ footer{
 
  </div>
 
- <div class="date">31 dekabr 2026 → 1 yanvar 2027</div>
+ <div class="date">
+  31 dekabr 2026 → 1 yanvar 2027
+ </div>
 
  <div class="message" id="greeting">
   Yeni ilə birlikdə geri sayaq!
@@ -243,13 +242,10 @@ footer{
 
   <a class="buy"
      href="https://wa.me/995574236807"
-     target="_blank">
+     target="_blank"
+     rel="noopener noreferrer">
      XARİCİ NÖMRƏ AL
   </a>
-
-  <div class="phone">
-   WhatsApp: +995 574 ** ** ** 07
-  </div>
 
  </div>
 
@@ -260,6 +256,7 @@ footer{
 </div>
 
 <script>
+
 // Bakı vaxtı ilə 1 yanvar 2027, saat 00:00
 const target = Date.UTC(2026,11,31,20,0,0);
 
@@ -274,9 +271,15 @@ function updateCountdown(){
  const seconds = Math.floor((diff%60000)/1000);
 
  document.getElementById("days").textContent=days;
- document.getElementById("hours").textContent=String(hours).padStart(2,"0");
- document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
- document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+
+ document.getElementById("hours").textContent=
+ String(hours).padStart(2,"0");
+
+ document.getElementById("minutes").textContent=
+ String(minutes).padStart(2,"0");
+
+ document.getElementById("seconds").textContent=
+ String(seconds).padStart(2,"0");
 
  if(diff===0){
   document.getElementById("greeting").textContent=
@@ -286,20 +289,30 @@ function updateCountdown(){
 }
 
 updateCountdown();
+
 const timer=setInterval(updateCountdown,1000);
 
 // Qar animasiyası
 for(let i=0;i<45;i++){
+
  const snow=document.createElement("div");
+
  snow.className="snow";
  snow.textContent="❄";
+
  snow.style.left=Math.random()*100+"%";
  snow.style.fontSize=(10+Math.random()*15)+"px";
  snow.style.opacity=Math.random();
- snow.style.animationDuration=(5+Math.random()*10)+"s";
- snow.style.animationDelay=(-Math.random()*10)+"s";
+
+ snow.style.animationDuration=
+ (5+Math.random()*10)+"s";
+
+ snow.style.animationDelay=
+ (-Math.random()*10)+"s";
+
  document.body.appendChild(snow);
 }
+
 </script>
 
 </body>
