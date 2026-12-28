@@ -4,51 +4,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premium Şans Çarxı</title>
+<meta name="theme-color" content="#071b17">
+<title>Yeni il 2027 | Premium Şans Çarxı</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
+:root{
+--gold:#f9d77e;
+--gold2:#bd8128;
+--red:#c92f38;
+--green:#0d392b;
+}
+
 body{
 min-height:100vh;
+background:
+radial-gradient(ellipse at 50% 0%,#23523b 0%,transparent 55%),
+linear-gradient(160deg,#061a15,#0b261e 55%,#130e13);
+color:white;
+font-family:Montserrat,Arial,sans-serif;
+overflow-x:hidden;
+padding:25px 15px 40px;
+}
+
+.snow{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:10;
+overflow:hidden;
+}
+
+.snow span{
+position:absolute;
+top:-20px;
+color:#fff;
+opacity:.8;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg)}
+}
+
+.lights{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:8px;
+background:linear-gradient(90deg,#e4b44e,#fff3bd,#c52c38,#e4b44e);
+box-shadow:0 0 20px #e8bd63;
+z-index:12;
+}
+
+.page{
+width:100%;
+max-width:480px;
+margin:auto;
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+.topline{
 display:flex;
 align-items:center;
 justify-content:center;
-background:radial-gradient(circle at top,#42236b,#10091e 75%);
-font-family:Arial,sans-serif;
-color:white;
-padding:20px;
+gap:9px;
+color:var(--gold);
+font-size:11px;
+letter-spacing:3px;
+font-weight:800;
+margin:12px 0 15px;
 }
 
-.container{
-text-align:center;
-width:100%;
-max-width:450px;
+.topline i{font-size:15px}
+
+.year{
+font-size:clamp(65px,17vw,95px);
+font-weight:900;
+line-height:1;
+letter-spacing:-5px;
+background:linear-gradient(180deg,#fff8cf,#e8bb57,#a86c1d);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+filter:drop-shadow(0 4px 15px #d8a13c55);
 }
 
-h1{
-color:#ffdc91;
-font-size:32px;
-letter-spacing:2px;
+.main-title{
+font-size:25px;
+font-weight:900;
+letter-spacing:3px;
+margin-top:9px;
 }
 
 .subtitle{
-color:#c8bddf;
-margin:12px 0 40px;
+color:#c5d6c9;
+font-size:12px;
+margin-top:10px;
+letter-spacing:1px;
+}
+
+.hero{
+margin:28px auto 25px;
+padding:25px 15px;
+border:1px solid #d9b45c66;
+border-radius:20px;
+background:linear-gradient(135deg,#17412d,#0c251d);
+box-shadow:0 8px 30px #0005;
+}
+
+.hero-icon{
+width:76px;
+height:76px;
+border-radius:50%;
+margin:0 auto 15px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(145deg,#fff0ae,#bd8326);
+color:#50320e;
+font-size:34px;
+box-shadow:0 0 25px #d8a13c55;
+}
+
+.hero h2{
+font-size:21px;
+color:var(--gold);
+font-weight:900;
+}
+
+.hero p{
+font-size:11px;
+color:#d3dfd7;
+margin-top:9px;
+line-height:1.8;
+}
+
+.join-card{
+border:1px solid #e6bf6c;
+border-radius:17px;
+padding:17px 12px;
+margin:8px auto 32px;
+background:linear-gradient(135deg,#9f2029,#5c1720);
+box-shadow:0 8px 30px #0006,0 0 20px #d8a64b22;
+}
+
+.join-card .icon{
+width:40px;
+height:40px;
+margin:0 auto 9px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:#f4d27e;
+color:#6c251d;
+font-size:18px;
+}
+
+.join-card h3{
+font-size:16px;
+font-weight:900;
+color:#fff3c9;
+line-height:1.7;
+}
+
+.join-card p{
+font-size:11px;
+color:#ffe5ce;
+margin-top:5px;
+}
+
+.wheel-heading{
+font-size:13px;
+font-weight:800;
+letter-spacing:2px;
+color:var(--gold);
+margin-bottom:22px;
 }
 
 .wheel-box{
 position:relative;
-width:min(86vw,370px);
+width:min(85vw,365px);
 aspect-ratio:1;
 margin:auto;
 }
 
-.border{
+.wheel-border{
 position:absolute;
-inset:-9px;
+inset:-10px;
 border-radius:50%;
-background:linear-gradient(135deg,#fff0ae,#bd8326,#fff0ae);
-box-shadow:0 0 30px #d9a83c66;
+background:linear-gradient(135deg,#fff3bd,#b87924,#fff0ad,#8b551c);
+box-shadow:0 0 22px #e6b64b77,0 0 55px #e6b64b22;
 }
 
 #wheel{
@@ -56,9 +211,10 @@ position:relative;
 width:100%;
 height:100%;
 border-radius:50%;
-border:5px solid #44265e;
+border:6px solid #583817;
 overflow:hidden;
 transition:transform 5s cubic-bezier(.12,.75,.15,1);
+box-shadow:inset 0 0 15px #0008;
 }
 
 .label{
@@ -69,7 +225,7 @@ display:flex;
 align-items:center;
 justify-content:center;
 font-weight:900;
-font-size:clamp(11px,3vw,15px);
+font-size:clamp(10px,3vw,14px);
 white-space:nowrap;
 text-shadow:1px 2px 5px #000;
 transform:translate(-50%,-50%);
@@ -79,92 +235,172 @@ z-index:2;
 .pointer{
 position:absolute;
 z-index:5;
-top:-22px;
+top:-20px;
 left:50%;
 transform:translateX(-50%);
 border-left:19px solid transparent;
 border-right:19px solid transparent;
-border-top:42px solid #fff0ae;
+border-top:43px solid #fff0a9;
 filter:drop-shadow(0 3px 5px #000);
 }
 
 .center{
 position:absolute;
 z-index:4;
-width:65px;
-height:65px;
+width:66px;
+height:66px;
 border-radius:50%;
-background:linear-gradient(145deg,#fff0ae,#bd8326);
-border:5px solid #4c2872;
+background:linear-gradient(145deg,#fff4bc,#c58a2b);
+border:6px solid #623d19;
 top:50%;
 left:50%;
 transform:translate(-50%,-50%);
-box-shadow:0 0 15px #0008;
+box-shadow:0 0 15px #0009;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#573313;
+font-size:21px;
 }
 
-button{
-margin-top:45px;
-width:85%;
+.spin-btn{
+margin-top:38px;
+width:90%;
 max-width:310px;
 padding:18px;
-border:0;
+border:1px solid #fff0ac;
 border-radius:50px;
-background:linear-gradient(135deg,#ffe69b,#d99a2e);
-color:#321c4c;
-font-size:18px;
+background:linear-gradient(135deg,#fff0ad,#d49a32);
+color:#42260e;
+font-size:16px;
 font-weight:900;
 cursor:pointer;
+box-shadow:0 6px 25px #d49a3255;
+transition:.25s;
 }
 
-button:disabled{
-opacity:.6;
-cursor:not-allowed;
-}
+.spin-btn:active{transform:scale(.97)}
+.spin-btn:disabled{opacity:.6;cursor:not-allowed}
 
 .result{
 display:none;
-margin:25px auto 0;
-padding:22px;
-max-width:330px;
-background:#ffffff10;
-border:1px solid #d9ad5a66;
+margin:24px auto 0;
+padding:23px;
+max-width:340px;
+background:#ffffff0c;
+border:1px solid #d9ad5a88;
 border-radius:18px;
 }
 
 .result h2{
 color:#ffd778;
-font-size:25px;
+font-size:24px;
 margin-bottom:10px;
 }
 
 .result p{
 color:#e2d9f2;
+font-size:12px;
+line-height:1.7;
+}
+
+.info{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:35px;
+}
+
+.info-item{
+border:1px solid #ffffff1b;
+border-radius:13px;
+padding:15px 8px;
+background:#ffffff09;
+}
+
+.info-item i{
+color:var(--gold);
+font-size:19px;
+margin-bottom:9px;
+}
+
+.info-item h4{
+font-size:11px;
+}
+
+.info-item p{
+font-size:9px;
+color:#aebfb2;
+margin-top:5px;
 }
 
 .footer{
 margin-top:35px;
-color:#9689ad;
-font-size:12px;
+padding-top:18px;
+border-top:1px solid #ffffff18;
+font-size:10px;
+color:#a4b3a8;
+line-height:2;
+}
+
+.footer i{color:var(--gold)}
+
+@media(max-width:360px){
+.hero h2{font-size:18px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="lights"></div>
+<div class="snow" id="snow"></div>
 
-<h1>ŞANS ÇARXI</h1>
-<p class="subtitle">Fırlat və şansını sına!</p>
+<div class="page">
 
-<div class="wheel-box">
-<div class="border"></div>
-<div class="pointer"></div>
-<div id="wheel"></div>
-<div class="center"></div>
+<div class="topline">
+<i class="fa-solid fa-star"></i>
+YENİ İL XÜSUSİ BURAXILIŞI
+<i class="fa-solid fa-star"></i>
 </div>
 
-<button id="spinBtn" onclick="spinWheel()">
-ŞANSINI YOXL A
+<div class="year">2027</div>
+<h1 class="main-title">ŞANS ÇARXI</h1>
+<p class="subtitle">Yeni il möcüzələri səni gözləyir</p>
+
+<div class="hero">
+<div class="hero-icon">
+<i class="fa-solid fa-gift"></i>
+</div>
+<h2>Yeni il möcüzəsi!</h2>
+<p>Şansını yoxla, mükafatını qazan və yeni ilə sevinclə başla.</p>
+</div>
+
+<div class="join-card">
+<div class="icon">
+<i class="fa-solid fa-ticket"></i>
+</div>
+<h3>OYUNA QOŞULMAQ ÜÇÜN<br>99 JETON AT</h3>
+<p>Oyuna qoşul və şansını sına!</p>
+</div>
+
+<div class="wheel-heading">
+<i class="fa-solid fa-gift"></i>
+MÜKAFATLI ŞANS ÇARXI
+</div>
+
+<div class="wheel-box">
+<div class="wheel-border"></div>
+<div class="pointer"></div>
+<div id="wheel"></div>
+<div class="center">
+<i class="fa-solid fa-snowflake"></i>
+</div>
+</div>
+
+<button class="spin-btn" id="spinBtn" onclick="spinWheel()">
+<i class="fa-solid fa-rotate"></i>
+&nbsp; ŞANSINI YOXL A
 </button>
 
 <div class="result" id="result">
@@ -172,29 +408,66 @@ font-size:12px;
 <p id="message"></p>
 </div>
 
-<div class="footer">Şans Çarxı © 2026</div>
+<div class="info">
+
+<div class="info-item">
+<i class="fa-solid fa-gift"></i>
+<h4>GÖZLƏNİLMƏZ HƏDİYYƏLƏR</h4>
+<p>Şansını yoxla</p>
+</div>
+
+<div class="info-item">
+<i class="fa-solid fa-star"></i>
+<h4>PREMIUM ÇARX</h4>
+<p>Yeni il xüsusi dizaynı</p>
+</div>
+
+<div class="info-item">
+<i class="fa-solid fa-snowflake"></i>
+<h4>YENİ İL AB-HAVASI</h4>
+<p>Qar və işıq effektləri</p>
+</div>
+
+<div class="info-item">
+<i class="fa-solid fa-trophy"></i>
+<h4>MÜKAFATLAR</h4>
+<p>Qazancını öyrən</p>
+</div>
+
+</div>
+
+<div class="footer">
+<i class="fa-solid fa-star"></i>
+ŞANS ÇARXI © 2027
+<br>
+Yeni ilin mübarək!
+</div>
 
 </div>
 
 <script>
 
-const segments = [
-"0.50 ₼",
-"BOŞ",
-"1 ₼",
-"BOŞ",
-"2 ₼",
-"BOŞ",
-"10 ₼",
-"BOŞ",
-"50 ₼",
-"BOŞ",
-"100 ₼",
-"BOŞ"
+// Qar animasiyası
+const snow=document.getElementById("snow");
+
+for(let i=0;i<45;i++){
+const flake=document.createElement("span");
+flake.innerHTML='<i class="fa-solid fa-snowflake"></i>';
+flake.style.left=Math.random()*100+"%";
+flake.style.fontSize=(7+Math.random()*11)+"px";
+flake.style.animationDuration=(6+Math.random()*10)+"s";
+flake.style.animationDelay=(-Math.random()*12)+"s";
+snow.appendChild(flake);
+}
+
+// Mükafatlar
+const segments=[
+"0.50 ₼","BOŞ","1 ₼","BOŞ",
+"2 ₼","BOŞ","10 ₼","BOŞ",
+"50 ₼","BOŞ","100 ₼","BOŞ"
 ];
 
-// Ehtimallar cəmi 100%
-const weights = {
+const weights={
 "BOŞ":90,
 "0.50 ₼":3,
 "1 ₼":2,
@@ -208,29 +481,24 @@ const wheel=document.getElementById("wheel");
 const button=document.getElementById("spinBtn");
 const result=document.getElementById("result");
 
-const count=segments.length;
-const angle=360/count;
+const angle=360/segments.length;
 
 let rotation=0;
 let spinning=false;
 
-// Rənglər
 const colors=segments.map((s,i)=>{
 if(s==="BOŞ"){
-return i%2===0?"#35175e":"#57267d";
+return i%2===0?"#17412d":"#24603d";
 }
-return i%2===0?"#d99a2e":"#a84c91";
+return i%2===0?"#d99a2e":"#a72e37";
 });
 
-// Sektorlar
 wheel.style.background=
 `conic-gradient(${segments.map((s,i)=>
 `${colors[i]} ${i*angle}deg ${(i+1)*angle}deg`
 ).join(",")})`;
 
-// Hər bölmənin öz yazısı
 segments.forEach((prize,i)=>{
-
 const label=document.createElement("div");
 label.className="label";
 label.textContent=prize;
@@ -243,15 +511,11 @@ const y=50-radius*Math.cos(centerAngle*Math.PI/180);
 
 label.style.left=x+"%";
 label.style.top=y+"%";
-label.style.color="#fff";
 
 wheel.appendChild(label);
-
 });
 
-// Ehtimala əsasən nəticə
 function choosePrize(){
-
 const random=Math.random()*100;
 let total=0;
 
@@ -259,7 +523,6 @@ for(const [prize,weight] of Object.entries(weights)){
 total+=weight;
 if(random<total)return prize;
 }
-
 return "BOŞ";
 }
 
@@ -269,7 +532,7 @@ if(spinning)return;
 
 spinning=true;
 button.disabled=true;
-button.textContent="FIRLANIR...";
+button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> FIRLANIR...';
 result.style.display="none";
 
 const selectedPrize=choosePrize();
@@ -279,13 +542,10 @@ const possibleIndices=segments
 .filter(i=>i!==-1);
 
 const selectedIndex=
-possibleIndices[
-Math.floor(Math.random()*possibleIndices.length)
-];
+possibleIndices[Math.floor(Math.random()*possibleIndices.length)];
 
 const targetAngle=(selectedIndex+0.5)*angle;
 const current=rotation%360;
-
 const extra=(360-targetAngle-current+360)%360;
 
 rotation+=360*7+extra;
@@ -293,7 +553,6 @@ rotation+=360*7+extra;
 wheel.style.transform=`rotate(${rotation}deg)`;
 
 setTimeout(()=>{
-
 document.getElementById("prize").textContent=
 selectedPrize==="BOŞ"
 ?"BU DƏFƏ BOŞ!"
@@ -301,20 +560,18 @@ selectedPrize==="BOŞ"
 
 document.getElementById("message").textContent=
 selectedPrize==="BOŞ"
-?"Təəssüf ki, bu dəfə uduzdun. Yenidən şansını sına!"
+?"Təəssüf ki, bu dəfə alınmadı. Yenidən cəhd edə bilərsən."
 :"Təbrik edirik! Qazancın qeydə alındı.";
 
 result.style.display="block";
 
 button.disabled=false;
-button.textContent="YENİDƏN FIRLAT";
+button.innerHTML='<i class="fa-solid fa-rotate"></i> YENİDƏN FIRLAT';
 
 spinning=false;
-
 },5200);
-
 }
-
 </script>
+
 </body>
 </html>
