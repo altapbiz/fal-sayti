@@ -3,9 +3,8 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Premium Şans Çarxı</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
@@ -26,8 +25,16 @@ width:100%;
 max-width:450px;
 }
 
-h1{color:#ffdc91;font-size:32px;letter-spacing:2px}
-.subtitle{color:#c8bddf;margin:12px 0 35px}
+h1{
+color:#ffdc91;
+font-size:32px;
+letter-spacing:2px;
+}
+
+.subtitle{
+color:#c8bddf;
+margin:12px 0 40px;
+}
 
 .wheel-box{
 position:relative;
@@ -92,29 +99,27 @@ border:5px solid #4c2872;
 top:50%;
 left:50%;
 transform:translate(-50%,-50%);
+box-shadow:0 0 15px #0008;
 }
 
 button{
+margin-top:45px;
 width:85%;
 max-width:310px;
-padding:17px;
+padding:18px;
 border:0;
 border-radius:50px;
 background:linear-gradient(135deg,#ffe69b,#d99a2e);
 color:#321c4c;
-font-size:17px;
+font-size:18px;
 font-weight:900;
 cursor:pointer;
-margin-top:30px;
 }
 
-.telegram-btn{
-background:#229ED9;
-color:white;
-margin-top:15px;
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
 }
-
-button:disabled{opacity:.6;cursor:not-allowed}
 
 .result{
 display:none;
@@ -126,70 +131,18 @@ border:1px solid #d9ad5a66;
 border-radius:18px;
 }
 
-.result h2{color:#ffd778;margin-bottom:10px}
-
-.modal{
-display:none;
-position:fixed;
-inset:0;
-background:#000b;
-z-index:20;
-align-items:center;
-justify-content:center;
-padding:20px;
+.result h2{
+color:#ffd778;
+font-size:25px;
+margin-bottom:10px;
 }
 
-.modal-content{
-width:100%;
-max-width:370px;
-background:#211536;
-border:1px solid #d9ad5a;
-border-radius:22px;
-padding:28px 22px;
-text-align:center;
-box-shadow:0 10px 50px #0008;
-}
-
-.modal-content h2{
-color:#ffdc91;
-margin-bottom:12px;
-}
-
-.modal-content p{
-color:#c8bddf;
-line-height:1.5;
-font-size:14px;
-margin-bottom:20px;
-}
-
-input{
-width:100%;
-padding:16px;
-border:1px solid #765b91;
-border-radius:12px;
-background:#120d20;
-color:white;
-font-size:16px;
-outline:none;
-text-align:center;
-}
-
-input:focus{border-color:#e7b94d}
-
-.close{
-background:#55416c;
-color:white;
-margin-top:10px;
-}
-
-.error{
-color:#ff8585;
-font-size:13px;
-margin-top:12px;
+.result p{
+color:#e2d9f2;
 }
 
 .footer{
-margin-top:30px;
+margin-top:35px;
 color:#9689ad;
 font-size:12px;
 }
@@ -210,8 +163,8 @@ font-size:12px;
 <div class="center"></div>
 </div>
 
-<button onclick="openToken()">
-ŞANSINI FIRLAT
+<button id="spinBtn" onclick="spinWheel()">
+ŞANSINI YOXL A
 </button>
 
 <div class="result" id="result">
@@ -219,44 +172,8 @@ font-size:12px;
 <p id="message"></p>
 </div>
 
-<div class="footer">Premium Şans Çarxı © 2026</div>
+<div class="footer">Şans Çarxı © 2026</div>
 
-</div>
-
-<!-- TOKEN PƏNCƏRƏSİ -->
-
-<div class="modal" id="tokenModal">
-<div class="modal-content">
-
-<h2>TOKEN TƏLƏB OLUNUR</h2>
-
-<p>
-Çarxı oynamaq üçün aktiv token tələb olunur.
-Token əldə etmək üçün Telegram vasitəsilə əlaqə saxlayın.
-</p>
-
-<input
-type="text"
-id="tokenInput"
-placeholder="Tokeninizi daxil edin"
-autocomplete="off"
->
-
-<button onclick="checkToken()">
-TOKENİ TƏSDİQLƏ
-</button>
-
-<button class="telegram-btn" onclick="openTelegram()">
-TELEGRAM-DAN TOKEN AL
-</button>
-
-<div class="error" id="error"></div>
-
-<button class="close" onclick="closeToken()">
-BAĞLA
-</button>
-
-</div>
 </div>
 
 <script>
@@ -276,6 +193,7 @@ const segments = [
 "BOŞ"
 ];
 
+// Ehtimallar cəmi 100%
 const weights = {
 "BOŞ":90,
 "0.50 ₼":3,
@@ -287,85 +205,51 @@ const weights = {
 };
 
 const wheel=document.getElementById("wheel");
+const button=document.getElementById("spinBtn");
+const result=document.getElementById("result");
+
 const count=segments.length;
 const angle=360/count;
 
 let rotation=0;
 let spinning=false;
-let tokenAuthorized=false;
 
-// Sektor rəngləri
+// Rənglər
 const colors=segments.map((s,i)=>{
-if(s==="BOŞ")return i%2===0?"#35175e":"#57267d";
+if(s==="BOŞ"){
+return i%2===0?"#35175e":"#57267d";
+}
 return i%2===0?"#d99a2e":"#a84c91";
 });
 
+// Sektorlar
 wheel.style.background=
 `conic-gradient(${segments.map((s,i)=>
 `${colors[i]} ${i*angle}deg ${(i+1)*angle}deg`
 ).join(",")})`;
 
-// Yazıları yerləşdir
+// Hər bölmənin öz yazısı
 segments.forEach((prize,i)=>{
 
 const label=document.createElement("div");
 label.className="label";
 label.textContent=prize;
 
-const a=(i+0.5)*angle;
+const centerAngle=(i+0.5)*angle;
 const radius=36;
 
-label.style.left=
-(50+radius*Math.sin(a*Math.PI/180))+"%";
+const x=50+radius*Math.sin(centerAngle*Math.PI/180);
+const y=50-radius*Math.cos(centerAngle*Math.PI/180);
 
-label.style.top=
-(50-radius*Math.cos(a*Math.PI/180))+"%";
-
+label.style.left=x+"%";
+label.style.top=y+"%";
 label.style.color="#fff";
 
 wheel.appendChild(label);
 
 });
 
-// Telegram-a yönləndir
-function openTelegram(){
-window.location.href="https://t.me/Magocik";
-}
-
-// Token pəncərəsi
-function openToken(){
-
-if(tokenAuthorized){
-spinWheel();
-return;
-}
-
-document.getElementById("tokenModal").style.display="flex";
-document.getElementById("error").textContent="";
-}
-
-function closeToken(){
-document.getElementById("tokenModal").style.display="none";
-}
-
-// TOKEN YOXLAMASI
-// Buraya real Supabase server yoxlaması qoşulmalıdır.
-async function checkToken(){
-
-const token=document.getElementById("tokenInput").value.trim();
-
-if(!token){
-document.getElementById("error").textContent=
-"Zəhmət olmasa token daxil edin.";
-return;
-}
-
-document.getElementById("error").textContent=
-"Token yoxlama serveri hələ qoşulmayıb. Telegram-dan token əldə edin.";
-
-}
-
-// Ehtimala görə mükafat seçimi
+// Ehtimala əsasən nəticə
 function choosePrize(){
 
 const random=Math.random()*100;
@@ -381,22 +265,28 @@ return "BOŞ";
 
 function spinWheel(){
 
-if(spinning || !tokenAuthorized)return;
+if(spinning)return;
 
 spinning=true;
+button.disabled=true;
+button.textContent="FIRLANIR...";
+result.style.display="none";
 
-const prize=choosePrize();
+const selectedPrize=choosePrize();
 
-const indices=segments
-.map((p,i)=>p===prize?i:-1)
+const possibleIndices=segments
+.map((p,i)=>p===selectedPrize?i:-1)
 .filter(i=>i!==-1);
 
 const selectedIndex=
-indices[Math.floor(Math.random()*indices.length)];
+possibleIndices[
+Math.floor(Math.random()*possibleIndices.length)
+];
 
-const target=(selectedIndex+0.5)*angle;
+const targetAngle=(selectedIndex+0.5)*angle;
 const current=rotation%360;
-const extra=(360-target-current+360)%360;
+
+const extra=(360-targetAngle-current+360)%360;
 
 rotation+=360*7+extra;
 
@@ -405,14 +295,19 @@ wheel.style.transform=`rotate(${rotation}deg)`;
 setTimeout(()=>{
 
 document.getElementById("prize").textContent=
-prize==="BOŞ"?"BU DƏFƏ BOŞ!":prize+" QAZANDIN!";
+selectedPrize==="BOŞ"
+?"BU DƏFƏ BOŞ!"
+:selectedPrize+" QAZANDIN!";
 
 document.getElementById("message").textContent=
-prize==="BOŞ"
-?"Təəssüf ki, bu dəfə uduzdun."
-:"Təbrik edirik!";
+selectedPrize==="BOŞ"
+?"Təəssüf ki, bu dəfə uduzdun. Yenidən şansını sına!"
+:"Təbrik edirik! Qazancın qeydə alındı.";
 
-document.getElementById("result").style.display="block";
+result.style.display="block";
+
+button.disabled=false;
+button.textContent="YENİDƏN FIRLAT";
 
 spinning=false;
 
