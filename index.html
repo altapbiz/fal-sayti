@@ -95,38 +95,6 @@ h1{
  box-shadow:0 8px 25px #0004;
 }
 
-.balance{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-.balance-item{
- background:#ffffff0b;
- border:1px solid #ffffff20;
- border-radius:13px;
- padding:15px 8px;
- text-align:center;
-}
-
-.balance-item i{
- color:var(--gold);
- font-size:20px;
- margin-bottom:9px;
-}
-
-.balance-item small{
- display:block;color:#b9c9bd;
- font-size:10px;
-}
-
-.balance-item strong{
- display:block;
- font-size:23px;
- margin-top:5px;
- color:var(--gold);
-}
-
 .section-title{
  color:var(--gold);
  font-size:13px;
@@ -271,28 +239,6 @@ h1{
  display:block;font-size:19px;
 }
 
-.package span{
- display:block;font-size:10px;
- color:#c0cec4;margin-top:7px;
-}
-
-.odds{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:9px;
-}
-
-.odds-item{
- display:flex;
- justify-content:space-between;
- padding:11px;
- border-radius:10px;
- background:#ffffff0b;
- font-size:10px;
-}
-
-.odds-item b{color:var(--gold)}
-
 .telegram{
  display:flex;
  justify-content:center;
@@ -305,14 +251,6 @@ h1{
  padding:16px;
  font-size:13px;
  font-weight:900;
- margin-top:15px;
-}
-
-.notice{
- font-size:10px;
- color:#aebfb4;
- line-height:1.8;
- text-align:center;
  margin-top:15px;
 }
 
@@ -348,22 +286,6 @@ h1{
  <h1>İNTERNET BONUS ÇARXI</h1>
  <p class="subtitle">Bakcell • Nar • Sim | Bonus oyun</p>
 </header>
-
-<div class="card balance">
-
- <div class="balance-item">
-  <i class="fa-solid fa-coins"></i>
-  <small>COIN BALANSI</small>
-  <strong id="coins">50</strong>
- </div>
-
- <div class="balance-item">
-  <i class="fa-solid fa-trophy"></i>
-  <small>UDUŞ BALANSI</small>
-  <strong id="wins">0 GB</strong>
- </div>
-
-</div>
 
 <div class="card">
 
@@ -405,29 +327,12 @@ h1{
  </div>
 
  <div class="packages">
-  <div class="package"><strong>5 GB</strong><span>Qazanma şansı: 2%</span></div>
-  <div class="package"><strong>10 GB</strong><span>Qazanma şansı: 0%</span></div>
-  <div class="package"><strong>20 GB</strong><span>Qazanma şansı: 0%</span></div>
-  <div class="package"><strong>40 GB</strong><span>Qazanma şansı: 0%</span></div>
-  <div class="package"><strong>50 GB</strong><span>Qazanma şansı: 0%</span></div>
-  <div class="package"><strong>60 GB</strong><span>Qazanma şansı: 0%</span></div>
- </div>
-</div>
-
-<div class="card">
- <div class="section-title">
-  <i class="fa-solid fa-chart-pie"></i>
-  QAZANMA EHTİMALLARI
- </div>
-
- <div class="odds">
-  <div class="odds-item"><span>5 GB</span><b>2%</b></div>
-  <div class="odds-item"><span>BOŞ</span><b>98%</b></div>
-  <div class="odds-item"><span>10 GB</span><b>0%</b></div>
-  <div class="odds-item"><span>20 GB</span><b>0%</b></div>
-  <div class="odds-item"><span>40 GB</span><b>0%</b></div>
-  <div class="odds-item"><span>50 GB</span><b>0%</b></div>
-  <div class="odds-item"><span>60 GB</span><b>0%</b></div>
+  <div class="package"><strong>5 GB</strong></div>
+  <div class="package"><strong>10 GB</strong></div>
+  <div class="package"><strong>20 GB</strong></div>
+  <div class="package"><strong>40 GB</strong></div>
+  <div class="package"><strong>50 GB</strong></div>
+  <div class="package"><strong>60 GB</strong></div>
  </div>
 </div>
 
@@ -451,13 +356,6 @@ h1{
  <i class="fa-brands fa-telegram" style="font-size:23px"></i>
  OYNAMAQ ÜÇÜN BİZƏ YAZIN
 </a>
-
-<p class="notice">
-Bu sayt nümayiş məqsədli brauzer demosudur.
-Coin-lər virtualdır, pul qarşılığında satılmır.
-GB nəticəsi mobil operatora avtomatik ötürülmür.
-Real bonusun verilməsi operatorla ayrıca təsdiqlənməlidir.
-</p>
 
 <div class="footer">
  <i class="fa-solid fa-star"></i>
@@ -501,11 +399,6 @@ const segments=[
  "50 GB","60 GB","BOŞ"
 ];
 
-const colors=[
- "#17412d","#ad303a","#1e593b",
- "#c28a2b","#17412d","#a72c38","#20583a"
-];
-
 const angle=360/segments.length;
 
 segments.forEach((name,i)=>{
@@ -523,9 +416,6 @@ segments.forEach((name,i)=>{
 });
 
 function update(){
- document.getElementById("coins").textContent=coins;
- document.getElementById("wins").textContent=wins+" GB";
-
  localStorage.setItem("demo_coins",coins);
  localStorage.setItem("demo_wins",wins);
 
@@ -538,7 +428,6 @@ function update(){
 }
 
 function choosePrize(){
- // 2% ehtimal 5 GB, 98% ehtimal BOŞ.
  return Math.random()<0.02?"5 GB":"BOŞ";
 }
 
@@ -555,8 +444,6 @@ function spinWheel(){
  result.style.display="none";
 
  const selected=choosePrize();
-
- // Vizual dayanma mövqeyi.
  const selectedIndex=selected==="5 GB"?0:6;
 
  const target=(selectedIndex+.5)*angle;
@@ -595,7 +482,7 @@ function spinWheel(){
 
 spinBtn.addEventListener("click",spinWheel);
 
-// 24 SAATDAN BİR PULSUZ BONUS
+// GÜNDƏLİK BONUS
 const dailyBtn=document.getElementById("dailyBtn");
 const dailyStatus=document.getElementById("dailyStatus");
 
