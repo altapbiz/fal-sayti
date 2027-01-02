@@ -4,406 +4,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>İnternet Bonus Çarxı 2027</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Gamex One | Oyun sifarişi</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:radial-gradient(ellipse at top,#17603d 0%,#09271c 55%,#04140f 100%);color:#fff;min-height:100vh;overflow-x:hidden}
-.container{position:relative;z-index:2;width:min(950px,94%);margin:auto;padding:24px 0 40px;text-align:center}
-.header{border:2px solid #d7ae45;border-radius:20px;padding:22px 12px;background:linear-gradient(145deg,#103d2a,#071d15);box-shadow:0 0 25px #d7ae4533;position:relative;overflow:hidden}
-.top-label{color:#f5d477;font-size:13px;letter-spacing:3px;font-weight:bold}
-.year{font-size:58px;font-weight:900;color:#ffd65a;text-shadow:0 0 20px #e9a900;margin:8px 0}
-h1{font-size:clamp(25px,5vw,42px);color:#fff;text-shadow:0 0 12px #d6a52b}
-.subtitle{margin-top:10px;color:#e9d9a8;font-size:14px}
-.main-card{margin-top:22px;padding:22px 15px;background:rgba(0,0,0,.34);border:1px solid #c9a13d;border-radius:20px}
-.section-title{color:#ffd65a;font-size:21px;margin-bottom:18px}
-.wheel-wrap{position:relative;width:min(340px,82vw);height:min(340px,82vw);margin:25px auto}
-.pointer{position:absolute;top:-15px;left:50%;transform:translateX(-50%);z-index:5;width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:42px solid #ffdc58;filter:drop-shadow(0 3px 5px #000)}
-#wheel{width:100%;height:100%;border-radius:50%;border:9px solid #e5bd4c;box-shadow:0 0 25px #e7b93688,inset 0 0 15px #000;transition:transform 5s cubic-bezier(.12,.7,.12,1)}
-.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:65px;height:65px;border-radius:50%;background:linear-gradient(145deg,#ffe78b,#a66b0c);border:5px solid #fff0b0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 15px #000;z-index:3}
-.wheel-center svg{width:34px;height:34px;stroke:#533900}
-.code-box{max-width:420px;margin:20px auto 5px;padding:18px;border:1px solid #d9b54c;border-radius:14px;background:#102d22}
-.code-box h3{color:#ffdc65;margin-bottom:12px;font-size:18px}
-.code-box p{color:#ddd;font-size:13px;margin-bottom:12px}
-.field{width:100%;padding:13px;margin:5px 0;border-radius:9px;border:1px solid #c8a344;background:#071b14;color:white;font-size:15px;outline:none}
-.code-input{font-size:20px;font-weight:bold;text-align:center;letter-spacing:3px;text-transform:uppercase}
-.code-btn,.spin-btn{border:0;border-radius:10px;padding:14px 25px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:12px;background:linear-gradient(135deg,#ffe78a,#d69a20);color:#291b00;box-shadow:0 4px 12px #0005}
-.code-btn:hover,.spin-btn:hover{filter:brightness(1.1)}
-.code-btn svg,.spin-btn svg{width:19px;height:19px;vertical-align:middle;margin-right:7px}
-.message{min-height:22px;margin-top:10px;font-size:14px;font-weight:bold}
-.spin-btn{font-size:18px;padding:16px 38px;min-width:210px}
-.spin-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
-#result{font-size:20px;font-weight:bold;color:#ffdf68;margin-top:17px;min-height:28px}
-#accountContent{display:none}
-.account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:22px 0}
-.account-card{background:linear-gradient(145deg,#164b34,#0b291d);border:1px solid #c6a344;border-radius:13px;padding:18px 10px}
-.account-card h3{font-size:14px;color:#e9d18a;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px}
-.account-card h3 svg{width:20px;height:20px}
-.account-card strong{font-size:27px;color:#ffdc65}
-.history{margin-top:20px;padding:18px;border:1px solid #c6a344;border-radius:14px;background:#0c281c;text-align:left}
-.history h2{color:#ffdc65;font-size:19px;text-align:center;margin-bottom:15px;display:flex;align-items:center;justify-content:center;gap:8px}
-.history h2 svg{width:22px;height:22px}
-.history-item{padding:11px 5px;border-bottom:1px solid #ffffff20;font-size:14px;display:flex;justify-content:space-between;gap:10px}
-.history-item:last-child{border-bottom:0}
-.history-date{display:block;color:#aaa;font-size:11px;margin-top:5px}
-.history-empty{text-align:center;color:#c7c7c7;font-size:14px}
-.prizes{margin-top:23px}
-.prize-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
-.prize{padding:16px 8px;border-radius:12px;border:1px solid #d5ad45;background:linear-gradient(145deg,#174b34,#092218);color:#ffdc65;font-size:21px;font-weight:bold}
-.prize svg{display:block;width:25px;height:25px;margin:0 auto 8px;stroke:#ffdc65}
-.prize small{display:block;color:#ddd;font-size:12px;margin-top:5px}
-.footer{margin-top:25px;font-size:12px;color:#d6c99f;line-height:2}
-.falling-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
-.falling-item{position:absolute;top:-65px;animation:falling linear infinite;opacity:.85;filter:drop-shadow(0 3px 5px #0006)}
-.falling-item.gift{color:#f5c94c}.falling-item.gb{color:#6bd8a0}
-.falling-item svg{width:100%;height:100%;stroke:currentColor}
-.gb-symbol{font-size:14px;font-weight:900;color:#83e5b1;border:1px solid #83e5b1;border-radius:7px;padding:7px 9px;background:#0b3828e8;white-space:nowrap;box-shadow:0 0 10px #35d68a44}
-@keyframes falling{0%{transform:translateY(-60px) rotate(0deg)}100%{transform:translateY(115vh) rotate(35deg)}}
-.auth-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.secondary{background:#174b34;color:#ffdf76;border:1px solid #d5ad45}
-@media(max-width:480px){.container{width:94%;padding-top:12px}.main-card{padding:18px 10px}.year{font-size:48px}.history-item{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.falling-item{animation-duration:35s!important}}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#080914,#17102e,#080914);
+ color:white;
+ min-height:100vh;
+ padding:25px 15px;
+}
+.container{max-width:430px;margin:auto}
+header{text-align:center;padding:25px 0}
+.logo{
+ font-size:38px;font-weight:900;
+ background:linear-gradient(90deg,#00d9ff,#a855f7,#ff36bd);
+ -webkit-background-clip:text;color:transparent;
+}
+header p{color:#aaa;font-size:14px}
+h2{text-align:center;font-size:19px;margin:20px 0}
+.game{
+ display:flex;align-items:center;gap:13px;
+ background:#1b1b30;border:1px solid #343451;
+ border-radius:17px;padding:12px;margin-bottom:14px;
+ box-shadow:0 5px 18px #0005;
+}
+.game img{
+ width:76px;height:76px;object-fit:cover;
+ border-radius:12px;
+}
+.info{flex:1;min-width:0}
+.info h3{font-size:15px;margin:0 0 7px}
+.info p{font-size:12px;color:#aaa;margin:0}
+.btn{
+ display:inline-block;margin-top:9px;
+ background:linear-gradient(90deg,#7545ed,#b32bea);
+ color:white;text-decoration:none;
+ padding:9px 13px;border-radius:9px;
+ font-weight:bold;font-size:11px;
+}
+footer{text-align:center;color:#999;font-size:12px;margin:30px 0 10px}
 </style>
 </head>
 <body>
-<div class="falling-layer" id="fallingLayer"></div>
 <div class="container">
-<header class="header">
-<div class="top-label">YENİ İL XÜSUSİ BURAXILIŞI</div>
-<div class="year">2027</div>
-<h1>İNTERNET BONUS ÇARXI</h1>
-<div class="subtitle">Bakcell • Nar • Sim | Bonus oyun</div>
+<header>
+ <div class="logo">GAMEX ONE</div>
+ <p>🎮 Oyununu seç · Sifarişini ver · Oyna!</p>
 </header>
-<main class="main-card">
-<h2 class="section-title">BONUS ÇARXI</h2>
-<div class="wheel-wrap">
-<div class="pointer"></div>
-<canvas id="wheel" width="600" height="600"></canvas>
-<div class="wheel-center">
-<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/>
-<path d="m8 5 4 2 4-2M8 19l4-2 4 2M5 8l2 4-2 4m14-8-2 4 2 4"/>
-</svg>
-</div>
-</div>
 
-<section class="code-box" id="authBox">
-<h3>Hesaba giriş / qeydiyyat</h3>
-<p>Hesab yarat və ya mövcud hesabına daxil ol. E-poçt ünvanın bütün cihazlarda eyni hesabı açmağa imkan verir.</p>
-<input class="field" id="emailInput" type="email" placeholder="E-poçt ünvanı" autocomplete="email">
-<input class="field" id="passwordInput" type="password" placeholder="Şifrə (ən azı 6 simvol)" autocomplete="current-password">
-<div class="auth-actions">
-<button class="code-btn" onclick="signUp()">QEYDİYYAT</button>
-<button class="code-btn secondary" onclick="signIn()">DAXİL OL</button>
-</div>
-<div class="message" id="authMessage"></div>
-<div id="redeemArea" style="display:none;margin-top:14px">
-<h3>Giriş kodunu aktivləşdir</h3>
-<p>Kod 3 hərf və 2 rəqəmdən ibarətdir. Hər kod yalnız bir hesabda işləyir.</p>
-<input class="field code-input" id="codeInput" type="text" maxlength="5" placeholder="ABC12" autocomplete="off">
-<button class="code-btn" onclick="activateCode()">KODU TƏSDİQLƏ</button>
-<div class="message" id="codeMessage"></div>
-</div>
-<button class="code-btn secondary" id="logoutBtn" style="display:none" onclick="signOut()">HESABDAN ÇIX</button>
-</section>
+<h2>OYUN SİFARİŞLƏRİ</h2>
 
-<button class="spin-btn" id="spinBtn" disabled onclick="spinWheel()">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="12" cy="12" r="10"/>
-<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>
-</svg>
-ÇARXI FIRLAT
-</button>
-<div id="result"></div>
+<div id="games"></div>
 
-<div id="accountContent">
-<div class="account-grid">
-<div class="account-card">
-<h3>AZN BALANSI</h3>
-<strong id="aznBalance">0.00 AZN</strong>
-</div>
-<div class="account-card">
-<h3>QAZANILAN GB</h3>
-<strong id="gbBalance">0 GB</strong>
-</div>
-</div>
-<div class="history">
-<h2>QAZANCLARIN TARİXÇƏSİ</h2>
-<div id="historyList" class="history-empty">Hələ qazanc yoxdur.</div>
-</div>
-<div class="prizes">
-<h2 class="section-title">İNTERNET MÜKAFATLARI</h2>
-<div class="prize-grid">
-<div class="prize">5 GB<small>Bonus</small></div>
-<div class="prize">10 GB<small>Bonus</small></div>
-<div class="prize">20 GB<small>Bonus</small></div>
-<div class="prize">40 GB<small>Bonus</small></div>
-<div class="prize">50 GB<small>Bonus</small></div>
-<div class="prize">60 GB<small>Bonus</small></div>
-</div>
-</div>
-</div>
-</main>
-<footer class="footer">
-<strong>INTERNET BONUS ÇARXI © 2027</strong><br>
-Yeni ilin mübarək!
-</footer>
+<footer>GAMEX ONE © 2027<br>Oyun dünyasına xoş gəlmisən!</footer>
 </div>
 
 <script>
-const SUPABASE_URL = "https://wycojnfxixaqubeyhpdi.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_IpB1rcSlaGjwsBEKpPLSpg_Y8KUrI1L";
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const telegram="https://t.me/magocik";
 
-const fallingLayer=document.getElementById("fallingLayer");
-const giftSVG=`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<rect x="3" y="10" width="18" height="11" rx="1"/>
-<path d="M2 7h20v3H2zM12 7v14"/>
-<path d="M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5L12 7Zm0 0h4.5a2.5 2.5 0 1 0-2.5-2.5L12 7Z"/>
-</svg>`;
-const gbValues=["5 GB","10 GB","20 GB","40 GB","50 GB","60 GB"];
-
-for(let i=0;i<30;i++){
- const item=document.createElement("div");
- if(i%2===0){
-  item.className="falling-item gift";
-  item.innerHTML=giftSVG;
-  item.style.width=(19+Math.random()*15)+"px";
-  item.style.height=(19+Math.random()*15)+"px";
- }else{
-  item.className="falling-item gb";
-  const gb=document.createElement("div");
-  gb.className="gb-symbol";
-  gb.textContent=gbValues[Math.floor(Math.random()*gbValues.length)];
-  item.appendChild(gb);
- }
- item.style.left=Math.random()*100+"%";
- item.style.animationDuration=(13+Math.random()*15)+"s";
- item.style.animationDelay=(-Math.random()*25)+"s";
- fallingLayer.appendChild(item);
+const games=[
+{
+name:"GTA VI",
+platform:"iPhone",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
+},
+{
+name:"SnowRunner",
+platform:"iOS",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1465360/header.jpg"
+},
+{
+name:"Tekken",
+platform:"iOS",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1778820/header.jpg"
+},
+{
+name:"Euro Truck Simulator 2",
+platform:"iOS",
+image:"https://cdn.cloudflare.steamstatic.com/steam/apps/227300/header.jpg"
 }
-
-const canvas=document.getElementById("wheel");
-const ctx=canvas.getContext("2d");
-const sectors=[
- {label:"5 GB",color:"#d52d35"},
- {label:"10 GB",color:"#e4ad32"},
- {label:"20 GB",color:"#167a4b"},
- {label:"40 GB",color:"#b5222c"},
- {label:"50 GB",color:"#e4ad32"},
- {label:"60 GB",color:"#167a4b"},
- {label:"BOŞ",color:"#9c242b"}
 ];
-const arc=Math.PI*2/sectors.length;
 
-function drawWheel(){
- ctx.clearRect(0,0,600,600);
- sectors.forEach((s,i)=>{
-  const start=-Math.PI/2+i*arc;
-  const end=start+arc;
-  ctx.beginPath();
-  ctx.moveTo(300,300);
-  ctx.arc(300,300,285,start,end);
-  ctx.closePath();
-  ctx.fillStyle=s.color;
-  ctx.fill();
-  ctx.lineWidth=5;
-  ctx.strokeStyle="#ffdf76";
-  ctx.stroke();
-  ctx.save();
-  ctx.translate(300,300);
-  ctx.rotate(start+arc/2);
-  ctx.textAlign="right";
-  ctx.fillStyle="#fff";
-  ctx.font="bold 31px Arial";
-  ctx.shadowColor="#000";
-  ctx.shadowBlur=4;
-  ctx.fillText(s.label,250,11);
-  ctx.restore();
- });
-}
-drawWheel();
-
-let currentUser=null;
-let accountActive=false;
-let spinning=false;
-let rotation=0;
-
-function message(id,text,ok=false){
- const el=document.getElementById(id);
- el.style.color=ok?"#7dffad":"#ff7777";
- el.textContent=text;
-}
-
-function friendlyError(error){
- return error?.message||"Əməliyyat alınmadı. Yenidən cəhd edin.";
-}
-
-async function signUp(){
- const email=document.getElementById("emailInput").value.trim();
- const password=document.getElementById("passwordInput").value;
- if(!email||password.length<6){
-  message("authMessage","Düzgün e-poçt və ən azı 6 simvolluq şifrə daxil edin.");
-  return;
- }
- const {data,error}=await supabaseClient.auth.signUp({email,password});
- if(error){message("authMessage",friendlyError(error));return;}
- if(data.session){
-  currentUser=data.user;
-  message("authMessage","Qeydiyyat tamamlandı.",true);
-  await refreshAccount();
- }else{
-  message("authMessage","E-poçtunu təsdiqlə, sonra DAXİL OL düyməsi ilə daxil ol.",true);
- }
-}
-
-async function signIn(){
- const email=document.getElementById("emailInput").value.trim();
- const password=document.getElementById("passwordInput").value;
- if(!email||!password){
-  message("authMessage","E-poçt və şifrə daxil edin.");
-  return;
- }
- const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
- if(error){message("authMessage",friendlyError(error));return;}
- currentUser=data.user;
- message("authMessage","Hesaba daxil oldunuz.",true);
- await refreshAccount();
-}
-
-async function signOut(){
- await supabaseClient.auth.signOut();
- currentUser=null;
- accountActive=false;
- document.getElementById("accountContent").style.display="none";
- document.getElementById("redeemArea").style.display="none";
- document.getElementById("logoutBtn").style.display="none";
- document.getElementById("spinBtn").disabled=true;
- document.getElementById("authBox").style.display="block";
- message("authMessage","Hesabdan çıxış edildi.",true);
-}
-
-async function activateCode(){
- const code=document.getElementById("codeInput").value.trim().toUpperCase();
- if(!/^[A-Z]{3}[0-9]{2}$/.test(code)){
-  message("codeMessage","Kod 3 hərf və 2 rəqəmdən ibarət olmalıdır.");
-  return;
- }
- const {data,error}=await supabaseClient.rpc("redeem_bonus_code",{p_code:code});
- if(error){message("codeMessage",friendlyError(error));return;}
- message("codeMessage","Kod aktivləşdirildi: +"+Number(data.added_azn).toFixed(2)+" AZN",true);
- await refreshAccount();
-}
-
-async function refreshAccount(){
- if(!currentUser)return;
- const {data:account,error}=await supabaseClient
-  .from("bonus_accounts")
-  .select("balance_azn,total_gb")
-  .eq("user_id",currentUser.id)
-  .maybeSingle();
-
- if(error){message("authMessage",friendlyError(error));return;}
-
- accountActive=!!account;
- document.getElementById("redeemArea").style.display=accountActive?"none":"block";
- document.getElementById("logoutBtn").style.display="inline-block";
- document.getElementById("accountContent").style.display=accountActive?"block":"none";
- document.getElementById("spinBtn").disabled=!accountActive;
-
- if(!account)return;
-
- document.getElementById("aznBalance").textContent=Number(account.balance_azn).toFixed(2)+" AZN";
- document.getElementById("gbBalance").textContent=Number(account.total_gb)+" GB";
-
- const {data:rows,error:histError}=await supabaseClient
-  .from("bonus_history")
-  .select("id,event_type,amount_azn,gb,description,created_at")
-  .eq("user_id",currentUser.id)
-  .order("created_at",{ascending:false})
-  .limit(50);
-
- if(histError){message("authMessage",friendlyError(histError));return;}
-
- const list=document.getElementById("historyList");
- list.innerHTML="";
- if(!rows?.length){
-  list.className="history-empty";
-  list.textContent="Hələ qazanc yoxdur.";
-  return;
- }
- list.className="";
- for(const row of rows){
-  const div=document.createElement("div");
-  div.className="history-item";
-  const left=document.createElement("span");
-  left.textContent=row.description;
-  const date=document.createElement("small");
-  date.className="history-date";
-  date.textContent=new Date(row.created_at).toLocaleString("az-AZ");
-  left.appendChild(date);
-  const right=document.createElement("strong");
-  right.textContent=row.event_type==="activation"
-   ?"+"+Number(row.amount_azn).toFixed(2)+" AZN"
-   :(Number(row.gb)>0?"+"+Number(row.gb)+" GB":"-1.00 AZN");
-  right.style.color="#ffdc65";
-  div.append(left,right);
-  list.appendChild(div);
- }
-}
-
-async function spinWheel(){
- if(!currentUser||!accountActive||spinning)return;
-
- spinning=true;
- document.getElementById("spinBtn").disabled=true;
- document.getElementById("result").textContent="Nəticə serverdə yoxlanılır...";
-
- const {data,error}=await supabaseClient.rpc("spin_bonus_wheel");
- if(error){
-  spinning=false;
-  document.getElementById("spinBtn").disabled=false;
-  document.getElementById("result").textContent=friendlyError(error);
-  return;
- }
-
- const gb=Number(data.won_gb);
- const prizeIndex=gb===0?6:sectors.findIndex(s=>s.label===gb+" GB");
- const sectorAngle=360/sectors.length;
- const targetAngle=360-(prizeIndex*sectorAngle+sectorAngle/2);
- rotation+=360*6+targetAngle;
- canvas.style.transform="rotate("+rotation+"deg)";
- document.getElementById("result").textContent="Çarx fırlanır...";
-
- setTimeout(async()=>{
-  document.getElementById("result").textContent=
-   gb>0?"Təbriklər! "+gb+" GB qazandın!":"Bu dəfə bonus qazanmadın. Yenidən cəhd edə bilərsən.";
-  spinning=false;
-  await refreshAccount();
-  document.getElementById("spinBtn").disabled=!accountActive;
- },5100);
-}
-
-(async()=>{
- const {data}=await supabaseClient.auth.getSession();
- if(data.session){
-  currentUser=data.session.user;
-  await refreshAccount();
- }
- supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  currentUser=session?.user||null;
-  if(!currentUser){
-   accountActive=false;
-   document.getElementById("accountContent").style.display="none";
-   document.getElementById("spinBtn").disabled=true;
-  }else{
-   setTimeout(()=>refreshAccount(),0);
-  }
- });
-})();
+document.getElementById("games").innerHTML=games.map(game=>`
+<div class="game">
+ <img src="${game.image}" alt="${game.name}">
+ <div class="info">
+  <h3>${game.name}</h3>
+  <p>${game.platform}</p>
+  <a class="btn" href="${telegram}" target="_blank">
+   SİFARİŞ ET →
+  </a>
+ </div>
+</div>
+`).join("");
 </script>
 </body>
 </html>
