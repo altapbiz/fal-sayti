@@ -4,101 +4,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gamex One | Oyun sifarişi</title>
+<meta name="theme-color" content="#090914">
+<title>Gamex One - Oyun dünyası</title>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(145deg,#080914,#17102e,#080914);
+ background:#090914;
  color:white;
- min-height:100vh;
- padding:25px 15px;
+ font-family:Arial,sans-serif;
+ padding:15px;
 }
-.container{max-width:430px;margin:auto}
-header{text-align:center;padding:25px 0}
+
+.container{max-width:480px;margin:auto}
+
+header{
+ text-align:center;
+ padding:25px 5px;
+}
+
 .logo{
- font-size:38px;font-weight:900;
+ font-size:38px;
+ font-weight:900;
+ letter-spacing:2px;
  background:linear-gradient(90deg,#00d9ff,#a855f7,#ff36bd);
- -webkit-background-clip:text;color:transparent;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
 }
-header p{color:#aaa;font-size:14px}
-h2{text-align:center;font-size:19px;margin:20px 0}
+
+.hero{
+ background:linear-gradient(135deg,#241044,#10172e);
+ border:1px solid #7545bd;
+ border-radius:20px;
+ padding:30px 17px;
+ text-align:center;
+ margin-bottom:25px;
+ box-shadow:0 0 25px #8b3cff30;
+}
+
+.hero h1{
+ font-size:25px;
+ line-height:1.35;
+ color:#fff;
+}
+
+.hero p{
+ color:#c0b6d8;
+ font-size:13px;
+ margin-top:12px;
+ line-height:1.6;
+}
+
+.hero a{
+ display:inline-block;
+ margin-top:18px;
+ background:linear-gradient(90deg,#7845ed,#c02bea);
+ padding:13px 22px;
+ color:white;
+ text-decoration:none;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.section-title{
+ font-size:19px;
+ margin:25px 0 14px;
+ color:#d7baff;
+}
+
 .game{
- display:flex;align-items:center;gap:13px;
- background:#1b1b30;border:1px solid #343451;
- border-radius:17px;padding:12px;margin-bottom:14px;
- box-shadow:0 5px 18px #0005;
+ display:flex;
+ gap:12px;
+ align-items:center;
+ background:#19192b;
+ border:1px solid #30304a;
+ border-radius:15px;
+ padding:10px;
+ margin-bottom:12px;
 }
+
 .game img{
- width:76px;height:76px;object-fit:cover;
- border-radius:12px;
+ width:92px;
+ height:90px;
+ object-fit:cover;
+ border-radius:10px;
+ background:#25243a;
 }
+
 .info{flex:1;min-width:0}
-.info h3{font-size:15px;margin:0 0 7px}
-.info p{font-size:12px;color:#aaa;margin:0}
-.btn{
- display:inline-block;margin-top:9px;
- background:linear-gradient(90deg,#7545ed,#b32bea);
- color:white;text-decoration:none;
- padding:9px 13px;border-radius:9px;
- font-weight:bold;font-size:11px;
+
+.info h3{
+ font-size:14px;
+ margin-bottom:6px;
+ line-height:1.3;
 }
-footer{text-align:center;color:#999;font-size:12px;margin:30px 0 10px}
+
+.info p{
+ color:#aaa9c1;
+ font-size:11px;
+ line-height:1.5;
+}
+
+.btn{
+ display:inline-block;
+ margin-top:9px;
+ padding:9px 13px;
+ border-radius:8px;
+ background:linear-gradient(90deg,#7545ed,#b32bea);
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:10px;
+}
+
+.note{
+ background:#211b32;
+ border:1px solid #59417b;
+ border-radius:12px;
+ padding:13px;
+ color:#c8b9dc;
+ font-size:12px;
+ line-height:1.6;
+ margin:12px 0 18px;
+}
+
+.contact{
+ background:linear-gradient(135deg,#21113d,#17172b);
+ border:1px solid #7049a8;
+ border-radius:18px;
+ padding:23px 15px;
+ text-align:center;
+ margin-top:28px;
+}
+
+.contact h2{font-size:19px}
+.contact p{
+ color:#aaa;
+ font-size:12px;
+ margin-top:10px;
+}
+
+.telegram{
+ display:inline-block;
+ margin-top:17px;
+ background:#229ED9;
+ padding:13px 23px;
+ border-radius:10px;
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:13px;
+}
+
+footer{
+ text-align:center;
+ color:#777;
+ font-size:11px;
+ margin:25px 0 12px;
+ line-height:1.7;
+}
+
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <header>
+ <div style="font-size:42px">🎮</div>
  <div class="logo">GAMEX ONE</div>
- <p>🎮 Oyununu seç · Sifarişini ver · Oyna!</p>
+ <p style="color:#999;font-size:12px;margin-top:8px">
+ Oyun dünyasına xoş gəlmisən
+ </p>
 </header>
 
-<h2>OYUN SİFARİŞLƏRİ</h2>
+<section class="hero">
+ <h1>KOMPÜTER OYUNLARINI TELEFONUNDA OYNA, HƏZZ AL!</h1>
+ <p>
+ Sevdiyin oyunları telefonunda oynamaq istəyirsən?
+ Oyununu seç və sifariş üçün bizə yaz!
+ </p>
+ <a href="https://t.me/magocik" target="_blank">
+ SİFARİŞ ÜÇÜN YAZ →
+ </a>
+</section>
 
-<div id="games"></div>
+<h2 class="section-title">📱 iPHONE OYUNLARI</h2>
+<div id="mobileGames"></div>
 
-<footer>GAMEX ONE © 2027<br>Oyun dünyasına xoş gəlmisən!</footer>
+<h2 class="section-title">💻 KOMPÜTER OYUNLARI</h2>
+<div class="note">
+ Bu oyunlar uyğun bulud oyun və ya kompüterdən telefona yayım sistemi ilə oynana bilər. Bəzi oyunlar üçün kompüter və ya dəstəklənən bulud xidməti tələb olunur.
+</div>
+<div id="pcGames"></div>
+
+<h2 class="section-title">🚗 MAŞIN VƏ YÜK MAŞINI</h2>
+<div id="carGames"></div>
+
+<h2 class="section-title">⚔️ DÖYÜŞ VƏ MACƏRA</h2>
+<div id="actionGames"></div>
+
+<section class="contact">
+ <h2>📩 Oyun sifariş etmək istəyirsən?</h2>
+ <p>Bizimlə Telegram vasitəsilə əlaqə saxla.</p>
+ <a class="telegram"
+ href="https://t.me/magocik" target="_blank">
+ TELEGRAM-A KEÇ →
+ </a>
+</section>
+
+<footer>
+ <strong>GAMEX ONE</strong><br>
+ Oyun dünyası səninlədir!<br>
+ © 2027 Gamex One
+</footer>
+
 </div>
 
 <script>
 const telegram="https://t.me/magocik";
 
-const games=[
-{
-name:"GTA VI",
-platform:"iPhone",
-image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
-},
-{
-name:"SnowRunner",
-platform:"iOS",
-image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1465360/header.jpg"
-},
-{
-name:"Tekken",
-platform:"iOS",
-image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1778820/header.jpg"
-},
-{
-name:"Euro Truck Simulator 2",
-platform:"iOS",
-image:"https://cdn.cloudflare.steamstatic.com/steam/apps/227300/header.jpg"
-}
+const mobileGames=[
+ {
+ name:"SnowRunner",
+ platform:"iPhone / iOS",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1465360/header.jpg"
+ },
+ {
+ name:"GTA VI",
+ platform:"Telefon üçün yayım imkanını soruş",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
+ },
+ {
+ name:"Tekken",
+ platform:"Telefon üçün uyğun yayım",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1778820/header.jpg"
+ },
+ {
+ name:"Euro Truck Simulator 2",
+ platform:"Telefon üçün yayım",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/227300/header.jpg"
+ }
 ];
 
-document.getElementById("games").innerHTML=games.map(game=>`
-<div class="game">
- <img src="${game.image}" alt="${game.name}">
- <div class="info">
-  <h3>${game.name}</h3>
-  <p>${game.platform}</p>
-  <a class="btn" href="${telegram}" target="_blank">
-   SİFARİŞ ET →
-  </a>
- </div>
-</div>
-`).join("");
+const pcGames=[
+ {
+ name:"GTA V",
+ platform:"PC oyununu telefonda yayımla",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
+ },
+ {
+ name:"Red Dead Redemption 2",
+ platform:"PC / Bulud oyun",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
+ },
+ {
+ name:"Forza Horizon 5",
+ platform:"PC / Bulud oyun",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg"
+ },
+ {
+ name:"Minecraft Java",
+ platform:"PC yayımı / uyğun tətbiq",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1672970/header.jpg"
+ },
+ {
+ name:"Counter-Strike 2",
+ platform:"PC yayımı",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
+ },
+ {
+ name:"PUBG Battlegrounds",
+ platform:"PC yayımı",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg"
+ }
+];
+
+const carGames=[
+ {
+ name:"American Truck Simulator",
+ platform:"PC / Telefon yayımı",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/270880/header.jpg"
+ },
+ {
+ name:"BeamNG.drive",
+ platform:"PC / Telefon yayımı",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/284160/header.jpg"
+ },
+ {
+ name:"Car Mechanic Simulator 2021",
+ platform:"PC / Telefon yayımı",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1190000/header.jpg"
+ }
+];
+
+const actionGames=[
+ {
+ name:"Mortal Kombat 11",
+ platform:"PC / Telefon yayımı",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/976310/header.jpg"
+ },
+ {
+ name:"The Forest",
+ platform:"PC / Telefon yayımı",
+ image:"https://cdn.cloudflare.steamstatic.com/steam/apps/242760/header.jpg"
+ }
+];
+
+function renderGames(id,games){
+ const box=document.getElementById(id);
+
+ games.forEach(game=>{
+  const message=
+   "Salam Gamex One. "+game.name+
+   " oyununu telefonda oynamaq üçün sifariş etmək istəyirəm.";
+
+  const link=telegram+"?text="+encodeURIComponent(message);
+
+  const item=document.createElement("div");
+  item.className="game";
+
+  const img=document.createElement("img");
+  img.src=game.image;
+  img.alt=game.name;
+  img.loading="lazy";
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  const title=document.createElement("h3");
+  title.textContent=game.name;
+
+  const platform=document.createElement("p");
+  platform.textContent="📱 "+game.platform;
+
+  const button=document.createElement("a");
+  button.className="btn";
+  button.href=link;
+  button.target="_blank";
+  button.rel="noopener";
+  button.textContent="SİFARİŞ ET →";
+
+  info.append(title,platform,button);
+  item.append(img,info);
+  box.append(item);
+ });
+}
+
+renderGames("mobileGames",mobileGames);
+renderGames("pcGames",pcGames);
+renderGames("carGames",carGames);
+renderGames("actionGames",actionGames);
 </script>
+
 </body>
 </html>
