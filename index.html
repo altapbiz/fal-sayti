@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080812">
-<title>GAMEX ONE | Gaming Platform</title>
+<title>GAMEX ONE | Telefon Oyunları</title>
 
 <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -58,8 +58,6 @@ body:after{
  padding:16px;
 }
 
-/* HEADER */
-
 header{
  display:flex;
  justify-content:space-between;
@@ -83,8 +81,6 @@ header{
  width:30px;
  height:30px;
 }
-
-/* HERO */
 
 .hero{
  position:relative;
@@ -151,8 +147,6 @@ header{
 
 .hero-btn:hover{transform:scale(1.05)}
 
-/* STATUS */
-
 .status{
  display:flex;
  justify-content:center;
@@ -170,8 +164,6 @@ header{
  box-shadow:0 0 12px #37ed87;
  animation:pulse 1.5s infinite;
 }
-
-/* SECTION */
 
 .section{
  margin-top:28px;
@@ -200,8 +192,6 @@ header{
  color:var(--muted);
  margin-top:4px;
 }
-
-/* GAME CARD */
 
 .games{
  display:grid;
@@ -292,8 +282,6 @@ header{
  transform:scale(1.04);
 }
 
-/* INFORMATION */
-
 .info-box{
  margin-top:20px;
  background:#151529;
@@ -316,8 +304,6 @@ header{
  font-size:11px;
  line-height:1.7;
 }
-
-/* CONTACT */
 
 .contact{
  margin-top:32px;
@@ -358,9 +344,10 @@ header{
  font-weight:bold;
 }
 
-.telegram svg{width:17px;height:17px;margin:0;color:white}
-
-/* FOOTER */
+.telegram svg{
+ width:17px;height:17px;
+ margin:0;color:white
+}
 
 footer{
  text-align:center;
@@ -374,8 +361,6 @@ footer strong{
  color:#b68bff;
  font-size:14px;
 }
-
-/* ANIMATIONS */
 
 @keyframes pulse{
  0%,100%{opacity:1;transform:scale(1)}
@@ -442,7 +427,7 @@ footer strong{
  <div class="section-heading">
  <i data-lucide="smartphone"></i>
  <div>
- <h2>iPHONE OYUNLARI</h2>
+ <h2>TELEFON OYUNLARI</h2>
  <span>Mobil oyun sifarişləri</span>
  </div>
  </div>
@@ -454,18 +439,18 @@ footer strong{
 <div class="section">
 
  <div class="section-heading">
- <i data-lucide="monitor"></i>
+ <i data-lucide="gamepad-2"></i>
  <div>
- <h2>PC OYUNLARI</h2>
- <span>Kompüter oyunlarını telefonda oyna</span>
+ <h2>TELEFON OYUNLARI</h2>
+ <span>Kompüter oyunlarını telefonunda oyna</span>
  </div>
  </div>
 
  <div class="info-box">
  <i data-lucide="info"></i>
  <p>
- Kompüter oyunları uyğun bulud oyun və ya uzaqdan yayım
- sistemi vasitəsilə telefonda oynana bilər.
+ Seçdiyin oyunları uyğun bulud oyun və ya uzaqdan yayım
+ sistemi vasitəsilə telefonunda oynaya bilərsən.
  Bəzi oyunlar üçün kompüter və ya bulud xidməti tələb olunur.
  </p>
  </div>
@@ -494,7 +479,7 @@ footer strong{
  <i data-lucide="swords"></i>
  <div>
  <h2>DÖYÜŞ VƏ MACƏRA</h2>
- <span>Seçilmiş PC oyunları</span>
+ <span>Seçilmiş oyunlar</span>
  </div>
  </div>
 
@@ -553,32 +538,32 @@ const games={
  pc:[
   {
    name:"GTA V",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Bulud oyun",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
   },
   {
    name:"Red Dead Redemption 2",
-   platform:"PC / Bulud oyun",
+   platform:"Telefon / Bulud oyun",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
   },
   {
    name:"Forza Horizon 5",
-   platform:"PC / Bulud oyun",
+   platform:"Telefon / Bulud oyun",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg"
   },
   {
    name:"Minecraft",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Oyun yayımı",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1672970/header.jpg"
   },
   {
    name:"Counter-Strike 2",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Oyun yayımı",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
   },
   {
    name:"PUBG Battlegrounds",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Oyun yayımı",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg"
   }
  ],
@@ -586,17 +571,17 @@ const games={
  cars:[
   {
    name:"American Truck Simulator",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Oyun yayımı",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/270880/header.jpg"
   },
   {
    name:"BeamNG.drive",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Oyun yayımı",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/284160/header.jpg"
   },
   {
    name:"Car Mechanic Simulator 2021",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Oyun yayımı",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1190000/header.jpg"
   }
  ],
@@ -604,12 +589,12 @@ const games={
  action:[
   {
    name:"Mortal Kombat 11",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Oyun yayımı",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/976310/header.jpg"
   },
   {
    name:"The Forest",
-   platform:"PC / Telefon yayımı",
+   platform:"Telefon / Oyun yayımı",
    image:"https://cdn.cloudflare.steamstatic.com/steam/apps/242760/header.jpg"
   }
  ]
