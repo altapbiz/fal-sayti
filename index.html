@@ -3,169 +3,402 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090914">
-<title>Gamex One - Oyun dünyası</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080812">
+<title>GAMEX ONE | Gaming Platform</title>
+
+<script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#080812;
+ --card:#151529;
+ --purple:#9b5cff;
+ --blue:#00c8ff;
+ --text:#fff;
+ --muted:#9696ad;
+}
 
 body{
- background:#090914;
- color:white;
+ background:var(--bg);
+ color:var(--text);
  font-family:Arial,sans-serif;
- padding:15px;
+ overflow-x:hidden;
 }
 
-.container{max-width:480px;margin:auto}
+body:before{
+ content:"";
+ position:fixed;
+ width:350px;height:350px;
+ background:#7025e6;
+ filter:blur(150px);
+ opacity:.16;
+ top:10%;left:-180px;
+ pointer-events:none;
+ z-index:-1;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ width:300px;height:300px;
+ background:#007bff;
+ filter:blur(150px);
+ opacity:.13;
+ bottom:5%;right:-150px;
+ pointer-events:none;
+ z-index:-1;
+}
+
+.container{
+ width:min(100%,480px);
+ margin:auto;
+ padding:16px;
+}
+
+/* HEADER */
 
 header{
- text-align:center;
- padding:25px 5px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 2px 22px;
 }
 
-.logo{
- font-size:38px;
+.brand{
+ font-size:25px;
  font-weight:900;
- letter-spacing:2px;
- background:linear-gradient(90deg,#00d9ff,#a855f7,#ff36bd);
+ letter-spacing:1px;
+ background:linear-gradient(90deg,#00d9ff,#ad63ff,#ff46c9);
  -webkit-background-clip:text;
- -webkit-text-fill-color:transparent;
+ color:transparent;
 }
+
+.brand span{color:white}
+
+.header-icon{
+ color:#a66aff;
+ width:30px;
+ height:30px;
+}
+
+/* HERO */
 
 .hero{
- background:linear-gradient(135deg,#241044,#10172e);
- border:1px solid #7545bd;
- border-radius:20px;
- padding:30px 17px;
+ position:relative;
+ overflow:hidden;
  text-align:center;
- margin-bottom:25px;
- box-shadow:0 0 25px #8b3cff30;
+ border:1px solid #7541a9;
+ border-radius:22px;
+ padding:36px 17px;
+ background:linear-gradient(140deg,#241044,#11152e,#10101f);
+ box-shadow:0 0 30px #8b3cff25;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:180px;height:180px;
+ border:1px solid #a85aff55;
+ border-radius:50%;
+ top:-110px;right:-45px;
+ animation:rotate 9s linear infinite;
+}
+
+.hero-icon{
+ width:58px;height:58px;
+ color:#a96bff;
+ margin-bottom:15px;
+ filter:drop-shadow(0 0 12px #a855ff);
 }
 
 .hero h1{
  font-size:25px;
- line-height:1.35;
- color:#fff;
+ line-height:1.4;
+ font-weight:900;
+}
+
+.gradient{
+ background:linear-gradient(90deg,#00d9ff,#c15cff);
+ -webkit-background-clip:text;
+ color:transparent;
 }
 
 .hero p{
- color:#c0b6d8;
+ color:#aaaac0;
  font-size:13px;
+ line-height:1.7;
  margin-top:12px;
- line-height:1.6;
 }
 
-.hero a{
- display:inline-block;
- margin-top:18px;
- background:linear-gradient(90deg,#7845ed,#c02bea);
- padding:13px 22px;
+.hero-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ margin-top:22px;
+ padding:14px 20px;
+ border-radius:10px;
+ background:linear-gradient(90deg,#7545ed,#ad38ed);
  color:white;
  text-decoration:none;
- border-radius:10px;
  font-size:12px;
  font-weight:bold;
+ box-shadow:0 0 20px #8b3cff55;
+ transition:.3s;
 }
 
-.section-title{
- font-size:19px;
- margin:25px 0 14px;
- color:#d7baff;
+.hero-btn:hover{transform:scale(1.05)}
+
+/* STATUS */
+
+.status{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ margin:18px 0 27px;
+ color:#6bffa8;
+ font-size:11px;
+}
+
+.dot{
+ width:8px;height:8px;
+ border-radius:50%;
+ background:#37ed87;
+ box-shadow:0 0 12px #37ed87;
+ animation:pulse 1.5s infinite;
+}
+
+/* SECTION */
+
+.section{
+ margin-top:28px;
+}
+
+.section-heading{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ margin-bottom:15px;
+}
+
+.section-heading svg{
+ width:24px;height:24px;
+ color:#ad75ff;
+}
+
+.section-heading h2{
+ font-size:17px;
+ font-weight:800;
+}
+
+.section-heading span{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ margin-top:4px;
+}
+
+/* GAME CARD */
+
+.games{
+ display:grid;
+ gap:13px;
 }
 
 .game{
  display:flex;
- gap:12px;
  align-items:center;
- background:#19192b;
- border:1px solid #30304a;
- border-radius:15px;
- padding:10px;
- margin-bottom:12px;
+ gap:13px;
+ padding:11px;
+ background:linear-gradient(120deg,#19192e,#10101d);
+ border:1px solid #30304d;
+ border-radius:16px;
+ position:relative;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.game:before{
+ content:"";
+ position:absolute;
+ width:100px;
+ height:200%;
+ top:-50%;
+ left:-150px;
+ background:linear-gradient(90deg,transparent,#ffffff12,transparent);
+ transform:rotate(25deg);
+ transition:.7s;
+}
+
+.game:hover:before{left:120%}
+
+.game:hover{
+ border-color:#9858ed;
+ transform:translateY(-3px);
+ box-shadow:0 8px 25px #8a3cff22;
 }
 
 .game img{
- width:92px;
- height:90px;
+ width:105px;
+ height:91px;
  object-fit:cover;
- border-radius:10px;
- background:#25243a;
+ border-radius:11px;
+ background:#25253a;
+ border:1px solid #393950;
 }
 
-.info{flex:1;min-width:0}
+.game-info{
+ flex:1;
+ min-width:0;
+ position:relative;
+ z-index:1;
+}
 
-.info h3{
+.game-info h3{
  font-size:14px;
- margin-bottom:6px;
- line-height:1.3;
+ line-height:1.35;
+ margin-bottom:7px;
 }
 
-.info p{
- color:#aaa9c1;
+.game-info p{
+ color:#aaaac0;
  font-size:11px;
- line-height:1.5;
 }
 
-.btn{
- display:inline-block;
- margin-top:9px;
- padding:9px 13px;
+.order{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ text-decoration:none;
+ color:white;
+ background:linear-gradient(90deg,#7041dd,#a43ae7);
  border-radius:8px;
- background:linear-gradient(90deg,#7545ed,#b32bea);
- color:white;
- text-decoration:none;
- font-weight:bold;
+ padding:10px 12px;
+ margin-top:11px;
  font-size:10px;
-}
-
-.note{
- background:#211b32;
- border:1px solid #59417b;
- border-radius:12px;
- padding:13px;
- color:#c8b9dc;
- font-size:12px;
- line-height:1.6;
- margin:12px 0 18px;
-}
-
-.contact{
- background:linear-gradient(135deg,#21113d,#17172b);
- border:1px solid #7049a8;
- border-radius:18px;
- padding:23px 15px;
- text-align:center;
- margin-top:28px;
-}
-
-.contact h2{font-size:19px}
-.contact p{
- color:#aaa;
- font-size:12px;
- margin-top:10px;
-}
-
-.telegram{
- display:inline-block;
- margin-top:17px;
- background:#229ED9;
- padding:13px 23px;
- border-radius:10px;
- color:white;
- text-decoration:none;
  font-weight:bold;
- font-size:13px;
+ transition:.3s;
 }
 
-footer{
- text-align:center;
- color:#777;
+.order svg{
+ width:13px;height:13px;
+}
+
+.order:hover{
+ box-shadow:0 0 15px #a855f7;
+ transform:scale(1.04);
+}
+
+/* INFORMATION */
+
+.info-box{
+ margin-top:20px;
+ background:#151529;
+ border:1px solid #373052;
+ border-radius:14px;
+ padding:15px;
+ display:flex;
+ gap:12px;
+ align-items:flex-start;
+}
+
+.info-box svg{
+ color:#a879ff;
+ width:23px;
+ min-width:23px;
+}
+
+.info-box p{
+ color:#b6b5c8;
  font-size:11px;
- margin:25px 0 12px;
  line-height:1.7;
 }
 
+/* CONTACT */
+
+.contact{
+ margin-top:32px;
+ padding:25px 17px;
+ text-align:center;
+ border:1px solid #7447aa;
+ border-radius:19px;
+ background:linear-gradient(140deg,#24113e,#121426);
+}
+
+.contact svg{
+ width:34px;height:34px;
+ color:#9e75ff;
+ margin-bottom:13px;
+}
+
+.contact h2{font-size:19px}
+
+.contact p{
+ font-size:12px;
+ color:#aaaac0;
+ line-height:1.6;
+ margin-top:9px;
+}
+
+.telegram{
+ display:inline-flex;
+ gap:9px;
+ align-items:center;
+ justify-content:center;
+ background:#229ed9;
+ color:white;
+ text-decoration:none;
+ padding:14px 22px;
+ border-radius:10px;
+ margin-top:17px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.telegram svg{width:17px;height:17px;margin:0;color:white}
+
+/* FOOTER */
+
+footer{
+ text-align:center;
+ padding:25px 0 15px;
+ color:#77778f;
+ font-size:10px;
+ line-height:1.8;
+}
+
+footer strong{
+ color:#b68bff;
+ font-size:14px;
+}
+
+/* ANIMATIONS */
+
+@keyframes pulse{
+ 0%,100%{opacity:1;transform:scale(1)}
+ 50%{opacity:.4;transform:scale(.7)}
+}
+
+@keyframes rotate{
+ from{transform:rotate(0)}
+ to{transform:rotate(360deg)}
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.game{animation:appear .7s ease both}
+
+@media(max-width:360px){
+ .game img{width:85px;height:80px}
+ .hero h1{font-size:21px}
+ .brand{font-size:21px}
+}
 </style>
 </head>
 
@@ -173,190 +406,271 @@ footer{
 <div class="container">
 
 <header>
- <div style="font-size:42px">🎮</div>
- <div class="logo">GAMEX ONE</div>
- <p style="color:#999;font-size:12px;margin-top:8px">
- Oyun dünyasına xoş gəlmisən
- </p>
+ <div class="brand">GAMEX <span>ONE</span></div>
+ <i data-lucide="gamepad-2" class="header-icon"></i>
 </header>
 
 <section class="hero">
- <h1>KOMPÜTER OYUNLARINI TELEFONUNDA OYNA, HƏZZ AL!</h1>
+
+ <i data-lucide="monitor-smartphone" class="hero-icon"></i>
+
+ <h1>
+ KOMPÜTER OYUNLARINI
+ <span class="gradient">TELEFONUNDA OYNA</span>,
+ HƏZZ AL!
+ </h1>
+
  <p>
  Sevdiyin oyunları telefonunda oynamaq istəyirsən?
- Oyununu seç və sifariş üçün bizə yaz!
+ Oyununu seç, sifarişini bizə göndər!
  </p>
- <a href="https://t.me/magocik" target="_blank">
- SİFARİŞ ÜÇÜN YAZ →
+
+ <a class="hero-btn" href="https://t.me/magocik">
+ <i data-lucide="send"></i>
+ SİFARİŞ VER
  </a>
+
 </section>
 
-<h2 class="section-title">📱 iPHONE OYUNLARI</h2>
-<div id="mobileGames"></div>
-
-<h2 class="section-title">💻 KOMPÜTER OYUNLARI</h2>
-<div class="note">
- Bu oyunlar uyğun bulud oyun və ya kompüterdən telefona yayım sistemi ilə oynana bilər. Bəzi oyunlar üçün kompüter və ya dəstəklənən bulud xidməti tələb olunur.
+<div class="status">
+ <span class="dot"></span>
+ SİFARİŞLƏR QƏBUL EDİLİR
 </div>
-<div id="pcGames"></div>
 
-<h2 class="section-title">🚗 MAŞIN VƏ YÜK MAŞINI</h2>
-<div id="carGames"></div>
+<div class="section">
 
-<h2 class="section-title">⚔️ DÖYÜŞ VƏ MACƏRA</h2>
-<div id="actionGames"></div>
+ <div class="section-heading">
+ <i data-lucide="smartphone"></i>
+ <div>
+ <h2>iPHONE OYUNLARI</h2>
+ <span>Mobil oyun sifarişləri</span>
+ </div>
+ </div>
+
+ <div class="games" id="mobile"></div>
+
+</div>
+
+<div class="section">
+
+ <div class="section-heading">
+ <i data-lucide="monitor"></i>
+ <div>
+ <h2>PC OYUNLARI</h2>
+ <span>Kompüter oyunlarını telefonda oyna</span>
+ </div>
+ </div>
+
+ <div class="info-box">
+ <i data-lucide="info"></i>
+ <p>
+ Kompüter oyunları uyğun bulud oyun və ya uzaqdan yayım
+ sistemi vasitəsilə telefonda oynana bilər.
+ Bəzi oyunlar üçün kompüter və ya bulud xidməti tələb olunur.
+ </p>
+ </div>
+
+ <div class="games" id="pc"></div>
+
+</div>
+
+<div class="section">
+
+ <div class="section-heading">
+ <i data-lucide="car-front"></i>
+ <div>
+ <h2>AVTOMOBİL VƏ SİMULYATOR</h2>
+ <span>Yarış və sürücülük oyunları</span>
+ </div>
+ </div>
+
+ <div class="games" id="cars"></div>
+
+</div>
+
+<div class="section">
+
+ <div class="section-heading">
+ <i data-lucide="swords"></i>
+ <div>
+ <h2>DÖYÜŞ VƏ MACƏRA</h2>
+ <span>Seçilmiş PC oyunları</span>
+ </div>
+ </div>
+
+ <div class="games" id="action"></div>
+
+</div>
 
 <section class="contact">
- <h2>📩 Oyun sifariş etmək istəyirsən?</h2>
- <p>Bizimlə Telegram vasitəsilə əlaqə saxla.</p>
- <a class="telegram"
- href="https://t.me/magocik" target="_blank">
- TELEGRAM-A KEÇ →
+ <i data-lucide="headset"></i>
+ <h2>SİFARİŞ ETMƏK İSTƏYİRSƏN?</h2>
+ <p>
+ Oyununu seç və bizimlə Telegram üzərindən əlaqə saxla.
+ </p>
+ <a href="https://t.me/magocik" class="telegram">
+ <i data-lucide="send"></i>
+ TELEGRAM-A KEÇ
  </a>
 </section>
 
 <footer>
  <strong>GAMEX ONE</strong><br>
- Oyun dünyası səninlədir!<br>
- © 2027 Gamex One
+ OYUN DÜNYASINA XOŞ GƏLMİSƏN<br>
+ © 2027 GAMEX ONE
 </footer>
 
 </div>
 
 <script>
+
 const telegram="https://t.me/magocik";
 
-const mobileGames=[
- {
- name:"SnowRunner",
- platform:"iPhone / iOS",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1465360/header.jpg"
- },
- {
- name:"GTA VI",
- platform:"Telefon üçün yayım imkanını soruş",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
- },
- {
- name:"Tekken",
- platform:"Telefon üçün uyğun yayım",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1778820/header.jpg"
- },
- {
- name:"Euro Truck Simulator 2",
- platform:"Telefon üçün yayım",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/227300/header.jpg"
- }
-];
+const games={
+ mobile:[
+  {
+   name:"GTA VI",
+   platform:"iPhone üçün yayım imkanını soruş",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
+  },
+  {
+   name:"SnowRunner",
+   platform:"iOS",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1465360/header.jpg"
+  },
+  {
+   name:"Tekken",
+   platform:"iPhone üçün uyğun yayım",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1778820/header.jpg"
+  },
+  {
+   name:"Euro Truck Simulator 2",
+   platform:"Telefon üçün yayım",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/227300/header.jpg"
+  }
+ ],
 
-const pcGames=[
- {
- name:"GTA V",
- platform:"PC oyununu telefonda yayımla",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
- },
- {
- name:"Red Dead Redemption 2",
- platform:"PC / Bulud oyun",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
- },
- {
- name:"Forza Horizon 5",
- platform:"PC / Bulud oyun",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg"
- },
- {
- name:"Minecraft Java",
- platform:"PC yayımı / uyğun tətbiq",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1672970/header.jpg"
- },
- {
- name:"Counter-Strike 2",
- platform:"PC yayımı",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
- },
- {
- name:"PUBG Battlegrounds",
- platform:"PC yayımı",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg"
- }
-];
+ pc:[
+  {
+   name:"GTA V",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg"
+  },
+  {
+   name:"Red Dead Redemption 2",
+   platform:"PC / Bulud oyun",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
+  },
+  {
+   name:"Forza Horizon 5",
+   platform:"PC / Bulud oyun",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg"
+  },
+  {
+   name:"Minecraft",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1672970/header.jpg"
+  },
+  {
+   name:"Counter-Strike 2",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
+  },
+  {
+   name:"PUBG Battlegrounds",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg"
+  }
+ ],
 
-const carGames=[
- {
- name:"American Truck Simulator",
- platform:"PC / Telefon yayımı",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/270880/header.jpg"
- },
- {
- name:"BeamNG.drive",
- platform:"PC / Telefon yayımı",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/284160/header.jpg"
- },
- {
- name:"Car Mechanic Simulator 2021",
- platform:"PC / Telefon yayımı",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1190000/header.jpg"
- }
-];
+ cars:[
+  {
+   name:"American Truck Simulator",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/270880/header.jpg"
+  },
+  {
+   name:"BeamNG.drive",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/284160/header.jpg"
+  },
+  {
+   name:"Car Mechanic Simulator 2021",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/1190000/header.jpg"
+  }
+ ],
 
-const actionGames=[
- {
- name:"Mortal Kombat 11",
- platform:"PC / Telefon yayımı",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/976310/header.jpg"
- },
- {
- name:"The Forest",
- platform:"PC / Telefon yayımı",
- image:"https://cdn.cloudflare.steamstatic.com/steam/apps/242760/header.jpg"
- }
-];
+ action:[
+  {
+   name:"Mortal Kombat 11",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/976310/header.jpg"
+  },
+  {
+   name:"The Forest",
+   platform:"PC / Telefon yayımı",
+   image:"https://cdn.cloudflare.steamstatic.com/steam/apps/242760/header.jpg"
+  }
+ ]
+};
 
-function renderGames(id,games){
- const box=document.getElementById(id);
+function render(id,list){
 
- games.forEach(game=>{
+ const parent=document.getElementById(id);
+
+ list.forEach((game,index)=>{
+
   const message=
    "Salam Gamex One. "+game.name+
    " oyununu telefonda oynamaq üçün sifariş etmək istəyirəm.";
 
   const link=telegram+"?text="+encodeURIComponent(message);
 
-  const item=document.createElement("div");
-  item.className="game";
+  const card=document.createElement("article");
+  card.className="game";
+  card.style.animationDelay=(index*.08)+"s";
 
   const img=document.createElement("img");
   img.src=game.image;
   img.alt=game.name;
   img.loading="lazy";
 
+  img.onerror=()=>{
+   img.src="https://placehold.co/300x200/17172b/aa77ff?text=GAMEX+ONE";
+  };
+
   const info=document.createElement("div");
-  info.className="info";
+  info.className="game-info";
 
   const title=document.createElement("h3");
   title.textContent=game.name;
 
   const platform=document.createElement("p");
-  platform.textContent="📱 "+game.platform;
+  platform.textContent=game.platform;
 
   const button=document.createElement("a");
-  button.className="btn";
+  button.className="order";
   button.href=link;
   button.target="_blank";
   button.rel="noopener";
-  button.textContent="SİFARİŞ ET →";
+  button.innerHTML='<i data-lucide="shopping-cart"></i> SİFARİŞ ET';
 
   info.append(title,platform,button);
-  item.append(img,info);
-  box.append(item);
+  card.append(img,info);
+  parent.append(card);
+
  });
+
 }
 
-renderGames("mobileGames",mobileGames);
-renderGames("pcGames",pcGames);
-renderGames("carGames",carGames);
-renderGames("actionGames",actionGames);
+render("mobile",games.mobile);
+render("pc",games.pc);
+render("cars",games.cars);
+render("action",games.action);
+
+lucide.createIcons();
+
 </script>
 
 </body>
