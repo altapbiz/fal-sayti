@@ -4,164 +4,256 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAMEX ONE</title>
+<title>GAMEX ONE | Telefon Oyunları</title>
 <script src="https://unpkg.com/lucide@latest"></script>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080914;color:#fff;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#090817;
+  color:#fff;
+}
 header{
- height:75px;display:flex;align-items:center;justify-content:center;
- background:#101020;border-bottom:1px solid #29243e;
- position:sticky;top:0;z-index:5
+  padding:22px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#100d25;
+  border-bottom:1px solid #292044;
 }
 .logo{
- font-size:27px;font-weight:900;letter-spacing:2px;
- background:linear-gradient(90deg,#a855f7,#00d4ff);
- -webkit-background-clip:text;color:transparent
+  font-size:27px;
+  font-weight:900;
+  color:#a78bfa;
+  letter-spacing:1px;
 }
-.container{max-width:850px;margin:auto;padding:20px 15px}
+.logo span{color:#fff}
 .hero{
- text-align:center;padding:48px 15px 38px;
- background:radial-gradient(ellipse at top,#54218b55,transparent 70%);
- border-bottom:1px solid #29243e
+  text-align:center;
+  padding:75px 20px 65px;
+  background:radial-gradient(ellipse at top,#30205f 0%,#100d25 55%,#090817 100%);
 }
-.hero-icon{
- width:65px;height:65px;margin:0 auto 20px;
- display:flex;align-items:center;justify-content:center;
- border-radius:19px;background:#8b42e933;border:1px solid #a855f755
+.hero h1{
+  font-size:clamp(27px,5vw,48px);
+  line-height:1.25;
+  font-weight:900;
 }
-.hero-icon i{width:35px;height:35px;color:#c18aff}
-.hero h1{font-size:clamp(27px,6vw,43px);line-height:1.2;font-weight:900}
-.hero h1 span{
- background:linear-gradient(90deg,#b66aff,#00d4ff);
- -webkit-background-clip:text;color:transparent
+.hero h1 span{color:#a78bfa}
+.hero p{
+  color:#c3bdd7;
+  margin:20px auto 0;
+  max-width:600px;
+  line-height:1.7;
+  font-size:16px;
 }
-.hero p{color:#aaa9bd;font-size:15px;line-height:1.6;margin:16px auto 0;max-width:560px}
-.status{text-align:center;color:#40dfa0;font-size:13px;margin:22px 0 30px}
-.status span{display:inline-block;width:8px;height:8px;background:#35e69a;border-radius:50%;margin-right:7px}
-.heading{display:flex;align-items:center;gap:13px;margin:25px 0 18px}
-.heading i{color:#b36bff;width:30px;height:30px}
-.heading h2{font-size:23px}
-.heading p{color:#9695a8;font-size:13px;margin-top:5px}
-.game-list{display:flex;flex-direction:column;gap:17px}
+.section{
+  padding:35px 7% 65px;
+}
+.section-title{
+  text-align:center;
+  font-size:27px;
+  margin-bottom:30px;
+  color:#c4b5fd;
+  font-weight:900;
+}
+.games{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
 .game{
- display:flex;align-items:center;gap:17px;padding:16px;
- background:#151525;border:1px solid #37334d;
- border-radius:22px;min-height:170px;transition:.25s
+  background:#17132b;
+  border:1px solid #30264d;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.3s;
 }
-.game:hover{border-color:#a855f7;transform:translateY(-2px)}
-.cover{
- width:155px;height:135px;flex-shrink:0;
- border-radius:15px;overflow:hidden;
- background:#242039;border:1px solid #49415f
+.game:hover{
+  transform:translateY(-6px);
+  border-color:#9b7afa;
+  box-shadow:0 10px 30px #7c3aed25;
 }
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
-.info{min-width:0;flex:1}
-.name-price{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.name-price h3{font-size:18px;line-height:1.35}
-.price{color:#55e6ad;font-weight:900;font-size:18px;white-space:nowrap}
-.info p{color:#a3a2b5;font-size:14px;margin:12px 0 15px}
+.game img{
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  display:block;
+  background:#24203a;
+}
+.game-info{padding:17px}
+.game h3{
+  font-size:17px;
+  margin-bottom:12px;
+}
+.price{
+  color:#a78bfa;
+  font-size:21px;
+  font-weight:900;
+  margin-bottom:15px;
+}
 .order{
- display:inline-flex;align-items:center;justify-content:center;gap:9px;
- padding:13px 19px;border-radius:11px;
- background:linear-gradient(100deg,#7837e9,#ad32df);
- color:white;text-decoration:none;font-size:14px;font-weight:800
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  text-decoration:none;
+  background:linear-gradient(90deg,#7c3aed,#a855f7);
+  color:white;
+  font-weight:bold;
+  transition:.2s;
 }
-.order i{width:17px;height:17px}
-footer{text-align:center;padding:35px 15px;color:#85849a;font-size:13px;border-top:1px solid #29243e}
-@media(max-width:480px){
- .container{padding:18px 12px}
- .hero{padding:38px 13px 30px}
- .hero p{font-size:13px}
- .game{padding:12px;gap:12px;min-height:145px;border-radius:19px}
- .cover{width:115px;height:120px}
- .name-price h3{font-size:15px}
- .price{font-size:16px}
- .info p{font-size:12px;margin:9px 0 12px}
- .order{padding:11px 13px;font-size:12px}
- .heading h2{font-size:20px}
+.order:hover{filter:brightness(1.2)}
+footer{
+  text-align:center;
+  padding:25px;
+  background:#100d25;
+  color:#9189a8;
+  border-top:1px solid #292044;
+  font-size:13px;
+}
+@media(max-width:500px){
+  header{padding:18px 5%}
+  .logo{font-size:23px}
+  .section{padding-left:5%;padding-right:5%}
+  .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .game img{height:105px}
+  .game-info{padding:12px}
+  .game h3{font-size:14px}
+  .price{font-size:18px}
+  .order{font-size:12px;padding:10px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">GAMEX ONE</div>
+  <div class="logo">GAMEX <span>ONE</span></div>
 </header>
 
 <section class="hero">
- <div class="hero-icon"><i data-lucide="gamepad-2"></i></div>
- <h1>KOMPÜTER OYUNLARINI<br><span>TELEFONUNDA OYNA, HƏZZ AL!</span></h1>
- <p>Sevdiyin oyunları telefonunda oyna. İstədiyin oyunu seç, sifariş et və oyun dünyasının dadını çıxar!</p>
+  <h1>KOMPÜTER OYUNLARINI<br>
+  <span>TELEFONUNDA OYNA, HƏZZ AL!</span></h1>
+  <p>
+    Sevdiyin oyunları telefonunda oyna. İstədiyin oyunu seç,
+    sifariş et və oyun dünyasının dadını çıxar!
+  </p>
 </section>
 
-<div class="container">
- <div class="status"><span></span>SİFARİŞLƏR QƏBUL EDİLİR</div>
-
- <div class="heading">
-  <i data-lucide="smartphone"></i>
-  <div>
-   <h2>TELEFON OYUNLARI</h2>
-   <p>Mobil oyun sifarişləri</p>
-  </div>
- </div>
-
- <div class="game-list" id="games"></div>
-</div>
+<section class="section">
+  <h2 class="section-title">TELEFON OYUNLARI</h2>
+  <div class="games" id="games"></div>
+</section>
 
 <footer>
- <div class="logo">GAMEX ONE</div>
- <p style="margin-top:12px">© 2027 GAMEX ONE</p>
+  © 2027 GAMEX ONE
 </footer>
 
 <script>
-const games=[
- {name:"GTA VI",price:"4.99₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg",desc:"iPhone üçün yayım imkanını soruş"},
- {name:"SnowRunner",price:"2.99₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/1465360/header.jpg",desc:"iOS"},
- {name:"Tekken",price:"1.77₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/1778820/header.jpg",desc:"iPhone üçün uyğun yayım"},
- {name:"Euro Truck Simulator 2",price:"9.99₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/227300/header.jpg",desc:"Telefon üçün yayım"},
- {name:"GTA V",price:"1.27₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"Red Dead Redemption 2",price:"5.78₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"Forza Horizon 5",price:"8.77₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"Minecraft",price:"3.38₼",image:"https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png",desc:"Telefon / Bulud oyun"},
- {name:"Counter-Strike 2",price:"2.11₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"PUBG Battlegrounds",price:"17.78₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"American Truck Simulator",price:"5.43₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/270880/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"BeamNG.drive",price:"3.67₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/284160/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"Car Mechanic Simulator 2021",price:"11.86₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/1190000/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"Mortal Kombat",price:"5.74₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/976310/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"The Forest",price:"1.21₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/242760/header.jpg",desc:"Telefon / Bulud oyun"}
+const games = [
+  {
+    name:"GTA VI",
+    price:"4.99₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg"
+  },
+  {
+    name:"SnowRunner",
+    price:"2.99₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/1465360/header.jpg"
+  },
+  {
+    name:"Tekken",
+    price:"1.77₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/1778820/header.jpg"
+  },
+  {
+    name:"Euro Truck Simulator 2",
+    price:"9.99₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/227300/header.jpg"
+  },
+  {
+    name:"GTA V",
+    price:"1.27₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg"
+  },
+  {
+    name:"Red Dead Redemption 2",
+    price:"5.78₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg"
+  },
+  {
+    name:"Forza Horizon 5",
+    price:"8.77₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg"
+  },
+  {
+    name:"Counter-Strike 2",
+    price:"2.11₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg"
+  },
+  {
+    name:"PUBG Battlegrounds",
+    price:"17.78₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg"
+  },
+  {
+    name:"American Truck Simulator",
+    price:"5.43₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/270880/header.jpg"
+  },
+  {
+    name:"BeamNG.drive",
+    price:"3.67₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/284160/header.jpg"
+  },
+  {
+    name:"Car Mechanic Simulator 2021",
+    price:"11.86₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/1190000/header.jpg"
+  },
+  {
+    name:"Mortal Kombat",
+    price:"5.74₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/976310/header.jpg"
+  },
+  {
+    name:"The Forest",
+    price:"1.21₼",
+    image:"https://cdn.akamai.steamstatic.com/steam/apps/242760/header.jpg"
+  }
 ];
 
-const list=document.getElementById("games");
+const container = document.getElementById("games");
 
-games.forEach(game=>{
- const message=encodeURIComponent(
-  "Salam, "+game.name+" oyununu "+game.price+" qiymətinə sifariş etmək istəyirəm."
- );
+games.forEach(game => {
+  const message = encodeURIComponent(
+    "Salam, " + game.name + " oyununu sifariş etmək istəyirəm. Qiymət: " + game.price
+  );
 
- list.innerHTML+=`
-  <div class="game">
-   <div class="cover">
-    <img src="${game.image}" alt="${game.name}" loading="lazy">
-   </div>
-   <div class="info">
-    <div class="name-price">
-     <h3>${game.name}</h3>
-     <span class="price">${game.price}</span>
+  container.innerHTML += `
+    <div class="game">
+      <img src="${game.image}"
+           alt="${game.name}"
+           loading="lazy"
+           onerror="this.style.display='none'">
+      <div class="game-info">
+        <h3>${game.name}</h3>
+        <div class="price">${game.price}</div>
+        <a class="order"
+           href="https://t.me/magocik?text=${message}"
+           target="_blank">
+          <i data-lucide="shopping-cart"></i>
+          Sifariş et
+        </a>
+      </div>
     </div>
-    <p>${game.desc}</p>
-    <a class="order" href="https://t.me/magocik?text=${message}">
-     <i data-lucide="shopping-cart"></i>
-     SİFARİŞ ET
-    </a>
-   </div>
-  </div>`;
+  `;
 });
 
 lucide.createIcons();
 </script>
+
 </body>
 </html>
