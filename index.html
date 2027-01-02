@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GAMEX ONE</title>
 <script src="https://unpkg.com/lucide@latest"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#080914;color:#fff;font-family:Arial,sans-serif}
@@ -83,6 +84,7 @@ footer{text-align:center;padding:35px 15px;color:#85849a;font-size:13px;border-t
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -123,7 +125,7 @@ const games=[
  {name:"GTA V",price:"1.27₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg",desc:"Telefon / Bulud oyun"},
  {name:"Red Dead Redemption 2",price:"5.78₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg",desc:"Telefon / Bulud oyun"},
  {name:"Forza Horizon 5",price:"8.77₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg",desc:"Telefon / Bulud oyun"},
- {name:"Minecraft",price:"3.38₼",image:"https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/MC_TheWildUpdate_600x360.jpg",desc:"Telefon / Bulud oyun"},
+ {name:"Minecraft",price:"3.38₼",image:"https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png",desc:"Telefon / Bulud oyun"},
  {name:"Counter-Strike 2",price:"2.11₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg",desc:"Telefon / Bulud oyun"},
  {name:"PUBG Battlegrounds",price:"17.78₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg",desc:"Telefon / Bulud oyun"},
  {name:"American Truck Simulator",price:"5.43₼",image:"https://cdn.akamai.steamstatic.com/steam/apps/270880/header.jpg",desc:"Telefon / Bulud oyun"},
@@ -139,6 +141,7 @@ games.forEach(game=>{
  const message=encodeURIComponent(
   "Salam, "+game.name+" oyununu "+game.price+" qiymətinə sifariş etmək istəyirəm."
  );
+
  list.innerHTML+=`
   <div class="game">
    <div class="cover">
@@ -157,6 +160,7 @@ games.forEach(game=>{
    </div>
   </div>`;
 });
+
 lucide.createIcons();
 </script>
 </body>
