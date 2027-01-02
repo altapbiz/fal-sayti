@@ -58,6 +58,8 @@ body:after{
  padding:16px;
 }
 
+/* HEADER */
+
 header{
  display:flex;
  justify-content:space-between;
@@ -81,6 +83,8 @@ header{
  width:30px;
  height:30px;
 }
+
+/* HERO */
 
 .hero{
  position:relative;
@@ -147,6 +151,8 @@ header{
 
 .hero-btn:hover{transform:scale(1.05)}
 
+/* STATUS */
+
 .status{
  display:flex;
  justify-content:center;
@@ -164,6 +170,8 @@ header{
  box-shadow:0 0 12px #37ed87;
  animation:pulse 1.5s infinite;
 }
+
+/* SECTION */
 
 .section{
  margin-top:28px;
@@ -192,6 +200,8 @@ header{
  color:var(--muted);
  margin-top:4px;
 }
+
+/* GAME CARD */
 
 .games{
  display:grid;
@@ -282,28 +292,7 @@ header{
  transform:scale(1.04);
 }
 
-.info-box{
- margin-top:20px;
- background:#151529;
- border:1px solid #373052;
- border-radius:14px;
- padding:15px;
- display:flex;
- gap:12px;
- align-items:flex-start;
-}
-
-.info-box svg{
- color:#a879ff;
- width:23px;
- min-width:23px;
-}
-
-.info-box p{
- color:#b6b5c8;
- font-size:11px;
- line-height:1.7;
-}
+/* CONTACT */
 
 .contact{
  margin-top:32px;
@@ -349,6 +338,8 @@ header{
  margin:0;color:white
 }
 
+/* FOOTER */
+
 footer{
  text-align:center;
  padding:25px 0 15px;
@@ -361,6 +352,8 @@ footer strong{
  color:#b68bff;
  font-size:14px;
 }
+
+/* ANIMATIONS */
 
 @keyframes pulse{
  0%,100%{opacity:1;transform:scale(1)}
@@ -444,15 +437,6 @@ footer strong{
  <h2>TELEFON OYUNLARI</h2>
  <span>Kompüter oyunlarını telefonunda oyna</span>
  </div>
- </div>
-
- <div class="info-box">
- <i data-lucide="info"></i>
- <p>
- Seçdiyin oyunları uyğun bulud oyun və ya uzaqdan yayım
- sistemi vasitəsilə telefonunda oynaya bilərsən.
- Bəzi oyunlar üçün kompüter və ya bulud xidməti tələb olunur.
- </p>
  </div>
 
  <div class="games" id="pc"></div>
